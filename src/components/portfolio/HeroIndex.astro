@@ -11,8 +11,6 @@ const {
     profileLink = "/about-me",
     profileTitle = "Game Developer",
     profileName = "Lucas Fonseca",
-    githubLink = "https://github.com/lucasl2f",
-    githubText = "Projects",
     email = "lucasl2f@outlook.com",
 } = Astro.props;
 ---
@@ -42,7 +40,7 @@ const {
                         <div
                             class="w-full aspect-square rounded-full bg-center bg-cover"
                             style={`background-image: url(${profileImage})`}
-                            aria-label="Photo of Lucas Fonseca for the blog"
+                            aria-label={profileAlt}
                         >
                             <a
                                 href={profileLink}

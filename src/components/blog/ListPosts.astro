@@ -1,4 +1,5 @@
 ---
+import { byDateDesc, type ContentPage } from "../../utils/content";
 import BlogPost from "./BlogPost.astro";
 import Heading from "../ui/Heading.astro";
 
@@ -12,19 +13,13 @@ export interface Props {
 const { excludeLatest = false, currentPostUrl = "", all = false } = Astro.props;
 
 // { eager: true } mimics Astro.glob's behavior of loading content immediately
-const matches = import.meta.glob("../../pages/blog/posts/*.md", {
+const matches = import.meta.glob<ContentPage>("../../pages/blog/posts/*.md", {
     eager: true,
 });
 const allPosts = Object.values(matches); // Returns [] if no files found
 
-if (allPosts === []) {return;}
-
 // Sort by date in descending order (newest first)
-allPosts.sort((a, b) => {
-  const dateA = new Date(a.frontmatter.pubDate).getTime();
-  const dateB = new Date(b.frontmatter.pubDate).getTime();
-  return dateB - dateA;
-});
+allPosts.sort(byDateDesc);
 
 // Filter posts according to props
 let postsToShow = allPosts;
