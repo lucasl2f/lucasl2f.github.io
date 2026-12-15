@@ -6,13 +6,15 @@ Built with [Astro](https://astro.build), Tailwind CSS 4, Preact and MDX.
 
 ## Development
 
-Requires Node.js 22.12 or newer.
+Requires Node.js 22.23.4 or newer.
 
 ```sh
 npm install
 npm run dev      # local dev server at http://localhost:4321
 npm run build    # production build into ./dist
 npm run preview  # preview the production build
+npm run lint     # ESLint
+npm run check    # Astro type check
 ```
 
 ## Structure
