@@ -3,5 +3,5 @@
 const encoded = "bHVjYXNsMmZAb3V0bG9vay5jb20=";
 
 document.querySelectorAll('a[href="#email"]').forEach((link) => {
-  link.setAttribute("href", `mailto:${atob(encoded)}`);
+  link.setAttribute("href", `mailto:${window.atob(encoded)}`);
 });
