@@ -71,6 +71,11 @@ const imageUrl = new URL(ogimage.url, site).href;
         <link rel="sitemap" href="/sitemap-index.xml" />
     </head>
     <body class="overflow-x-hidden">
+        <a
+            href="#main"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-blacktext focus:shadow-lg"
+            >Skip to content</a
+        >
         <SpeedInsights />
         <div class="blur-circle"></div>
         <div
@@ -80,9 +85,9 @@ const imageUrl = new URL(ogimage.url, site).href;
         </div>
         <Header />
 
-        <div class="min-h-[85vh]">
+        <main id="main" class="min-h-[85vh]">
             <slot />
-        </div>
+        </main>
 
         <Footer />
         <script>
