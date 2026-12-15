@@ -1,5 +1,5 @@
 ---
-import LayoutBlog from "../../layouts/LayoutBlog.astro";
+import Layout from "../../layouts/Layout.astro";
 import Tags from "../../components/blog/Tags.astro";
 import ListPosts from "../../components/blog/ListPosts.astro";
 const pageTitle = "Games and projects blog";
@@ -10,11 +10,11 @@ const ogimage ={
 };
 ---
 
-<LayoutBlog  pageTitle={pageTitle} description={description} ogimage={ogimage}>
+<Layout  pageTitle={pageTitle} description={description} ogimage={ogimage}>
 
     <Tags />
     <div class="px-8 max-sm:px-4">
         <ListPosts />
     </div>
 
-</LayoutBlog>
+</Layout>

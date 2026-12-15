@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
-import preact from "@astrojs/preact";
 import sitemap from "@astrojs/sitemap";
 import icon from "astro-icon";
 
@@ -10,7 +9,7 @@ import mdx from "@astrojs/mdx";
 // https://astro.build/config
 export default defineConfig({
     site: "https://lucasl2f.github.io",
-    integrations: [preact(), icon(), sitemap({
+    integrations: [icon(), sitemap({
         filter: (page) =>
             !page.includes("/blog/tags") && !page.includes("/blog/techs"),
     }), mdx()],

@@ -7,9 +7,14 @@ const encodedUrl = encodeURIComponent(currentUrl);
 
 const shareLinks = [
     {
-        name: "Twitter",
+        name: "X (Twitter)",
         icon: "devicon:twitter",
-        href: `https://twitter.com/intent/tweet?text=${tweetText}&url=${encodedUrl}`,
+        href: `https://x.com/intent/post?text=${tweetText}&url=${encodedUrl}`,
+    },
+    {
+        name: "LinkedIn",
+        icon: "devicon:linkedin",
+        href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
     },
     {
         name: "Facebook",

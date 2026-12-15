@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Project from "../components/portfolio/Project.astro";
+import { byDateDesc, type ContentPage } from "../utils/content";
 const pageTitle = "Lucas Fonseca";
 const description = "Game Developer";
 import Heading from "../components/ui/Heading.astro";
@@ -9,39 +10,21 @@ const ogimage = {
     url: "/images/profile.jpeg",
     alt: "Photo of Lucas Fonseca",
 };
-const matchesGames = import.meta.glob(
-  ["./projects/games/*.md", "./projects/games/*.mdx"],
-  { eager: true }
+const games = import.meta.glob<ContentPage>(
+    ["./projects/games/*.md", "./projects/games/*.mdx"],
+    { eager: true },
 );
-const allGames = Object.values(matchesGames); // Returns [] if no files found
-// Sort by descending date (most recent first)
-allGames.sort(
-    (a, b) =>
-        new Date(b.frontmatter.pubDate).getTime() -
-        new Date(a.frontmatter.pubDate).getTime(),
-);
-
-const matchesMovies = import.meta.glob("./projects/movies/*.md", {
+const softwares = import.meta.glob<ContentPage>("./projects/softwares/*.mdx", {
     eager: true,
 });
-const allMovies = Object.values(matchesMovies); // Returns [] if no files found
-// Sort by descending date (most recent first)
-allMovies.sort(
-    (a, b) =>
-        new Date(b.frontmatter.pubDate).getTime() -
-        new Date(a.frontmatter.pubDate).getTime(),
-);
-
-const matchesSoftwares = import.meta.glob("./projects/softwares/*.mdx", {
+const movies = import.meta.glob<ContentPage>("./projects/movies/*.md", {
     eager: true,
 });
-const allSoftwares = Object.values(matchesSoftwares); // Returns [] if no files found
-// Sort by descending date (most recent first)
-allSoftwares.sort(
-    (a, b) =>
-        new Date(b.frontmatter.pubDate).getTime() -
-        new Date(a.frontmatter.pubDate).getTime(),
-);
+
+// Sort each group by descending date (most recent first)
+const allGames = Object.values(games).sort(byDateDesc);
+const allSoftwares = Object.values(softwares).sort(byDateDesc);
+const allMovies = Object.values(movies).sort(byDateDesc);
 ---
 
 <Layout pageTitle={pageTitle} description={description} ogimage={ogimage}>
