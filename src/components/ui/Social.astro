@@ -14,7 +14,8 @@ if (!iconName || !link) {
     throw new Error('Social component requires both iconName and link props');
 }
 
-const isMail = link.startsWith("mailto:");
+// Mail links (and the obfuscated "#email" placeholder) stay in the same tab
+const isMail = link.startsWith("mailto:") || link === "#email";
 ---
 
 <a 
