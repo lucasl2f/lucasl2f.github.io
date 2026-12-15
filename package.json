@@ -20,7 +20,6 @@
     "@iconify-json/devicon": "^1.2.23",
     "@iconify-json/skill-icons": "^1.2.0",
     "@tailwindcss/vite": "^4.0.8",
-    "@vercel/speed-insights": "^1.2.0",
     "astro": "^7.1.6",
     "astro-icon": "^1.2.0",
     "tailwindcss": "^4.0.8"
