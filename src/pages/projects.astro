@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import HeroIndex from "../components/portfolio/HeroIndex.astro";
 import Project from "../components/portfolio/Project.astro";
 const pageTitle = "Lucas Fonseca";
 const description = "Game Developer";
@@ -8,7 +7,7 @@ import Heading from "../components/ui/Heading.astro";
 import { Icon } from "astro-icon/components";
 const ogimage = {
     url: "/images/profile.jpeg",
-    alt: "",
+    alt: "Photo of Lucas Fonseca",
 };
 const matchesGames = import.meta.glob(
   ["./projects/games/*.md", "./projects/games/*.mdx"],
@@ -58,7 +57,7 @@ allSoftwares.sort(
 
             <section class="relative pt-8 pb-8 max-2xl:px-8 max-md:pt-4 max-sm:px-4">
                 <div
-                    id="containerProjects"
+                    id="containerGames"
                     class="mx-auto max-w-7xl grid grid-cols-3 max-lg:grid-cols-2 max-sm:grid-cols-2 auto-rows-fr gap-5 p-2 py-4 overflow-hidden transition-[max-height] duration-500 ease-in-out"
                 >
                     {
@@ -83,14 +82,14 @@ allSoftwares.sort(
             <div class="flex gap-4 items-center justify-center">
                 <Icon
                     class="text-3xl dark:text-white text-blacktext"
-                    name="movies"
+                    name="code"
                 />
                 <Heading text="Softwares" level={3} />
             </div>
 
             <section class="relative pt-8 pb-8 max-2xl:px-8 max-md:pt-4 max-sm:px-4">
                 <div
-                    id="containerProjects"
+                    id="containerSoftwares"
                     class="mx-auto max-w-7xl grid grid-cols-3 max-lg:grid-cols-2 max-sm:grid-cols-2 auto-rows-fr gap-5 p-2 py-4 overflow-hidden transition-[max-height] duration-500 ease-in-out"
                 >
                     {
@@ -122,7 +121,7 @@ allSoftwares.sort(
 
             <section class="relative pt-8 pb-8 max-2xl:px-8 max-md:pt-4 max-sm:px-4">
                 <div
-                    id="containerProjects"
+                    id="containerMovies"
                     class="mx-auto max-w-7xl grid grid-cols-3 max-lg:grid-cols-2 max-sm:grid-cols-2 auto-rows-fr gap-5 p-2 py-4 overflow-hidden transition-[max-height] duration-500 ease-in-out"
                 >
                     {

@@ -154,7 +154,7 @@ a.inline-block.leading-5.pl-12{
 .markdown strong{
 	@apply font-bold;
 }
-.code-block-efe {
+.code-block {
 	@apply  w-full rounded-lg h-auto overflow-hidden my-8 ;
 }
 .copy-code svg{

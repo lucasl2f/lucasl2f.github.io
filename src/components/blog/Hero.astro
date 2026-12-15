@@ -6,7 +6,7 @@ import { Icon } from "astro-icon/components";
 import Heading from "../ui/Heading.astro";
 
 const {
-    profileImage = "/images/portfolio.webp",
+    profileImage = "/images/profile.jpeg",
     profileAlt = "Photo of Lucas Fonseca",
     profileLink = "/about-me",
     profileTitle = "Game Developer",
@@ -40,7 +40,7 @@ const {
                 <div
                     class="w-full h-full relative overflow-hidden rounded-2xl bg-gradient-to-tr from-riptide-100 to-white dark:from-transparent dark:bg-gradient-to-bl dark:to-transparent"
                 >
-                    <a target="_blank" href={githubLink}>
+                    <a target="_blank" rel="noopener noreferrer" href={githubLink}>
                         <div
                             class="p-8 h-full relative max-xl:p-5 max-md:p-4 flex flex-col gap-8 dark:before:[background-image:radial-gradient(circle,_rgba(13,188,130)_0,_rgba(1,45,34)_100%)] before:[background-image:radial-gradient(circle,_rgba(95,255,202)_0,_rgba(144,253,210)_100%)] before:h-[30%] before:absolute before:aspect-square xl:before:bottom-10 before:left-30 before:bottom-30 before:rounded-full before:blur-3xl before:opacity-90 before:transition before:z-0"
                         >
