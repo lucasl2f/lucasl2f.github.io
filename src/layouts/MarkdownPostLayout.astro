@@ -1,6 +1,5 @@
 ---
 import Layout from "./Layout.astro";
-import { Icon } from "astro-icon/components";
 import DatePub from "../components/blog/DatePub.astro";
 import Tag from "../components/ui/Tag.astro";
 import Capsule from "../components/ui/Capsule.astro";
@@ -23,7 +22,7 @@ import Heading from "../components/ui/Heading.astro";
     for (let codeBlock of codeBlocks) {
         let wrapper = document.createElement("div");
         wrapper.style.position = "relative";
-        wrapper.classList.add("code-block-efe", "group");
+        wrapper.classList.add("code-block", "group");
         let copyButton = document.createElement("button");
         copyButton.className = "copy-code";
         copyButton.innerHTML = copyButtonLabel;
