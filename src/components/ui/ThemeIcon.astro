@@ -46,8 +46,6 @@ import { Icon } from "astro-icon/components";
         } else {
             document.documentElement.classList.add("dark");
         }
-
-        window.localStorage.setItem("theme", theme);
     })();
 
     // Listen for changes in system preferences
@@ -71,5 +69,5 @@ import { Icon } from "astro-icon/components";
 
     document
         .getElementById("themeToggle")
-        .addEventListener("click", handleToggleClick);
+        ?.addEventListener("click", handleToggleClick);
 </script>

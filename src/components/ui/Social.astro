@@ -13,13 +13,15 @@ const { iconName, link, label = `Link to ${iconName}` } = Astro.props;
 if (!iconName || !link) {
     throw new Error('Social component requires both iconName and link props');
 }
+
+const isMail = link.startsWith("mailto:");
 ---
 
 <a 
     class="hover:text-mint-300 hover:scale-150 transition-all" 
-    target="_blank" 
+    target={isMail ? undefined : "_blank"}
     href={link}
-    rel="noopener noreferrer"
+    rel={isMail ? undefined : "noopener noreferrer"}
     aria-label={label}
 >
     <Icon name={iconName} aria-hidden="true" />

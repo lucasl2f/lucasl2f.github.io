@@ -3,21 +3,24 @@
 const matches = import.meta.glob("../../pages/blog/posts/*.md", {
     eager: true,
 });
-const allPosts = Object.values(matches); // Returns [] if no files foundS
+const allPosts = Object.values(matches); // Returns [] if no files found
 
 // Ensure posts have a date before sorting them
 const sortedPosts = allPosts
   .filter(post => post.frontmatter.pubDate)
   .sort((a, b) => new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime());
 
-const currentSlug = Astro.url.pathname.split("/").filter(Boolean).pop();
-const currentIndex = sortedPosts.findIndex((post) =>
-  post.url && post.url.includes(currentSlug || "")
+const normalize = (path?: string) => (path ?? "").replace(/\/+$/, "");
+const currentPath = normalize(Astro.url.pathname);
+const currentIndex = sortedPosts.findIndex(
+  (post) => normalize(post.url) === currentPath
 );
 const nextPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null;
-const prevPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null;
+const prevPost =
+  currentIndex >= 0 && currentIndex < sortedPosts.length - 1
+    ? sortedPosts[currentIndex + 1]
+    : null;
 
-console.log({ prevPost, nextPost });
 ---
 
 <nav class="mt-8 flex flex-row gap-2 w-full p-6 max-xl:p-3 max-lg:p-2">
