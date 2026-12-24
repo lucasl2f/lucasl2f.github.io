@@ -1,0 +1,37 @@
+---
+import {
+    languageTags,
+    localizePath,
+    locales,
+    toLocale,
+    useTranslations,
+} from "../../i18n";
+
+interface Props {
+    /** English path of the page to open in the other language. */
+    path: string;
+}
+
+const { path } = Astro.props;
+const current = toLocale(Astro.currentLocale);
+---
+
+{
+    locales
+        .filter((locale) => locale !== current)
+        .map((locale) => {
+            const { code, switchTo } = useTranslations(locale).language;
+            return (
+                <a
+                    href={localizePath(path, locale)}
+                    hreflang={languageTags[locale]}
+                    lang={languageTags[locale]}
+                    title={switchTo}
+                    class="-my-1 rounded-full border border-neutral-300 px-2 py-1.5 text-sm leading-none font-bold transition-all hover:border-mint-600 hover:text-mint-700 dark:border-zinc-700 dark:hover:border-mint-300 dark:hover:text-mint-300"
+                >
+                    {code}
+                    <span class="sr-only"> - {switchTo}</span>
+                </a>
+            );
+        })
+}

@@ -1,7 +1,9 @@
 ---
 import Social from "../ui/Social.astro";
+import { useTranslations } from "../../i18n";
 
-const name = "Lucas Fonseca";
+const t = useTranslations(Astro.currentLocale);
+
 const github = "https://github.com/lucasl2f";
 const linkedin = "https://www.linkedin.com/in/lffonseca/";
 ---
@@ -9,31 +11,31 @@ const linkedin = "https://www.linkedin.com/in/lffonseca/";
 <footer
     class="relative bottom-0 w-full px-4 py-8 font-medium text-blacktext dark:bg-transparent dark:border-b-2 dark:border-zinc-800 dark:text-zinc-300 max-lg:mt-3"
     role="contentinfo"
-    aria-label="Site footer"
+    aria-label={t.footer.label}
 >
     <nav
         class="mx-auto flex max-w-7xl flex-row items-center justify-end gap-4 text-xl max-xl:px-6 max-sm:flex-col"
-        aria-label="Footer navigation"
+        aria-label={t.footer.nav}
     >
         <div
             class="flex items-center justify-center gap-5"
             role="group"
-            aria-label="Social media links"
+            aria-label={t.footer.socialLinks}
         >
             <Social
                 link="#email"
                 iconName="envelope"
-                label="Send email"
+                label={t.footer.email}
             />
             <Social
                 link={github}
                 iconName="github"
-                label={`Visit ${name} on GitHub`}
+                label={t.footer.github}
             />
             <Social
                 link={linkedin}
                 iconName="devicon:linkedin"
-                label={`Visit ${name} on LinkedIn`}
+                label={t.footer.linkedin}
             />
         </div>
     </nav>

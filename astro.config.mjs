@@ -9,7 +9,15 @@ import mdx from "@astrojs/mdx";
 // https://astro.build/config
 export default defineConfig({
     site: "https://lucasl2f.github.io",
+    i18n: {
+        defaultLocale: "en",
+        locales: ["en", "pt-br"],
+    },
     integrations: [icon(), sitemap({
+        i18n: {
+            defaultLocale: "en",
+            locales: { en: "en", "pt-br": "pt-BR" },
+        },
         filter: (page) =>
             !page.includes("/blog/tags") && !page.includes("/blog/techs"),
     }), mdx()],

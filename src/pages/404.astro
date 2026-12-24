@@ -2,17 +2,37 @@
 import Layout from "../layouts/Layout.astro";
 import Heading from "../components/ui/Heading.astro";
 import Button from "../components/ui/Button.astro";
+import { languageTags, localizePath, useTranslations } from "../i18n";
+
+// GitHub Pages serves this one file for every unknown URL, so it is bilingual
+const { notFound } = useTranslations("en");
+const portuguese = useTranslations("pt-br").notFound;
 ---
 
 <Layout
     pageTitle="Page not found | Lucas Fonseca"
     description="This page does not exist."
+    translatable={false}
 >
     <section class="flex flex-col items-center gap-6 px-8 py-24 text-center">
-        <Heading text="Page not" textGradient="found" />
+        <Heading
+            text={notFound.heading.text}
+            textGradient={notFound.heading.highlight}
+        />
         <p class="text-lg text-blacktext dark:text-gray-200">
-            The page you were looking for does not exist.
+            {notFound.message}
         </p>
-        <Button link="/" text="Back to home" iconName="arrow-left" />
+        <Button link="/" text={notFound.back} iconName="arrow-left" />
+        <div lang={languageTags["pt-br"]} class="mt-8 flex flex-col items-center gap-6">
+            <p class="text-lg text-blacktext dark:text-gray-200">
+                {portuguese.message}
+            </p>
+            <Button
+                link={localizePath("/", "pt-br")}
+                text={portuguese.back}
+                iconName="arrow-left"
+                variant="dark"
+            />
+        </div>
     </section>
 </Layout>

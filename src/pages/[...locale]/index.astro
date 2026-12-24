@@ -1,20 +1,28 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Experience from "../components/portfolio/Experience.astro";
-import HeroIndex from "../components/portfolio/HeroIndex.astro";
-import ListProjects from "../components/portfolio/ListProjects.astro";
-import Button from "../components/ui/Button.astro";
+import Layout from "../../layouts/Layout.astro";
+import Experience from "../../components/portfolio/Experience.astro";
+import HeroIndex from "../../components/portfolio/HeroIndex.astro";
+import ListProjects from "../../components/portfolio/ListProjects.astro";
+import Button from "../../components/ui/Button.astro";
+import Heading from "../../components/ui/Heading.astro";
 import { Icon } from "astro-icon/components";
-const pageTitle = "Lucas Fonseca";
-const description = "Game Developer";
+import { localePaths, localizePath, useTranslations } from "../../i18n";
+
+export const getStaticPaths = () => localePaths();
+
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
 const ogimage = {
     url: "/images/profile.jpeg",
-    alt: "Photo of Lucas Fonseca",
+    alt: t.profileAlt,
 };
-import Heading from "../components/ui/Heading.astro";
 ---
 
-<Layout pageTitle={pageTitle} description={description} ogimage={ogimage}>
+<Layout
+    pageTitle="Lucas Fonseca"
+    description={t.meta.homeDescription}
+    ogimage={ogimage}
+>
     <HeroIndex />
 
     <section class="py-8 px-8 max-md:py-4 mb-4 scroll-m-16" id="experience">
@@ -24,7 +32,11 @@ import Heading from "../components/ui/Heading.astro";
                     class="text-3xl dark:text-white text-blacktext"
                     name="briefcase"
                 />
-                <Heading text="Work" textGradient="Experience" level={2} />
+                <Heading
+                    text={t.experience.heading.text}
+                    textGradient={t.experience.heading.highlight}
+                    level={2}
+                />
             </div>
 
             <Experience />
@@ -38,14 +50,14 @@ import Heading from "../components/ui/Heading.astro";
                     class="text-3xl dark:text-white text-blacktext"
                     name="code"
                 />
-                <Heading text="Projects" level={2} size={3} />
+                <Heading text={t.projects.heading} level={2} size={3} />
             </div>
 
             <ListProjects />
             <div class="flex items-center justify-center">
                 <Button
-                    link="/projects"
-                    text="More projects"
+                    link={localizePath("/projects", locale)}
+                    text={t.projects.more}
                     iconName="briefcase"
                     variant="dark"
                 />

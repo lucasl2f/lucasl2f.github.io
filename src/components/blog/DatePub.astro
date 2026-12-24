@@ -1,5 +1,8 @@
 ---
+import { languageTags, toLocale } from "../../i18n";
+
 const {date, class: className} = Astro.props;
+const languageTag = languageTags[toLocale(Astro.currentLocale)];
 ---
 
 <span
@@ -18,7 +21,7 @@ const {date, class: className} = Astro.props;
             clip-rule="evenodd"></path></svg
     >
     {
-        new Date(date).toLocaleDateString("en-US", {
+        new Date(date).toLocaleDateString(languageTag, {
             timeZone: "UTC", // Avoid timezone adjustments
             day: "numeric",
             month: "long",

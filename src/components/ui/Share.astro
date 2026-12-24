@@ -1,7 +1,10 @@
 ---
 import { Icon } from "astro-icon/components";
 
+import { useTranslations } from "../../i18n";
+
 const { tweetText, currentUrl } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
 
 const encodedUrl = encodeURIComponent(currentUrl);
 
@@ -27,10 +30,10 @@ const shareLinks = [
 <div
     class="flex items-center gap-5 text-lg"
     role="group"
-    aria-label="Share on social media"
+    aria-label={t.blog.shareGroup}
 >
     <span class="text-base font-bold text-blacktext dark:text-white"
-        >Share
+        >{t.blog.share}
     </span>
     {
         shareLinks.map((link) => (
@@ -39,8 +42,8 @@ const shareLinks = [
                 class="bg-white border border-neutral-200 rounded-full p-2"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Share on ${link.name}`}
-                title={`Share on ${link.name}`}
+                aria-label={`${t.blog.shareOn} ${link.name}`}
+                title={`${t.blog.shareOn} ${link.name}`}
             >
                 <Icon name={link.icon} />
             </a>

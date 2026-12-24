@@ -1,23 +1,31 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Project from "../components/portfolio/Project.astro";
-import { getProjects, projectUrl } from "../utils/content";
-const pageTitle = "Lucas Fonseca";
-const description = "Game Developer";
-import Heading from "../components/ui/Heading.astro";
+import Layout from "../../layouts/Layout.astro";
+import Project from "../../components/portfolio/Project.astro";
+import Heading from "../../components/ui/Heading.astro";
 import { Icon } from "astro-icon/components";
+import { localePaths, useTranslations } from "../../i18n";
+import { getProjects, projectUrl } from "../../utils/content";
+
+export const getStaticPaths = () => localePaths();
+
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
 const ogimage = {
     url: "/images/profile.jpeg",
-    alt: "Photo of Lucas Fonseca",
+    alt: t.profileAlt,
 };
 
-const games = await getProjects("games");
-const softwares = await getProjects("softwares");
-const movies = await getProjects("movies");
+const games = await getProjects(locale, "games");
+const softwares = await getProjects(locale, "softwares");
+const movies = await getProjects(locale, "movies");
 ---
 
-<Layout pageTitle={pageTitle} description={description} ogimage={ogimage}>
-    <h1 class="sr-only">Projects</h1>
+<Layout
+    pageTitle="Lucas Fonseca"
+    description={t.meta.homeDescription}
+    ogimage={ogimage}
+>
+    <h1 class="sr-only">{t.projects.heading}</h1>
     <section class="py-8 px-8 max-md:py-4 max-sm:px-0 mb-4 max-sm:mb-0 scroll-m-16" id="games">
         <div class="flex flex-col pt-8 max-sm:pt-4 max-w-4xl mx-auto">
             <div class="flex gap-4 items-center justify-center">
@@ -25,7 +33,7 @@ const movies = await getProjects("movies");
                     class="text-3xl dark:text-white text-blacktext"
                     name="games"
                 />
-                <Heading text="Games" level={2} size={3} />
+                <Heading text={t.projects.games} level={2} size={3} />
             </div>
 
             <section class="relative pt-8 pb-8 max-2xl:px-8 max-md:pt-4 max-sm:px-4">
@@ -35,7 +43,7 @@ const movies = await getProjects("movies");
                 >
                     {
                         games.map((game) => (
-                            <Project url={projectUrl(game)} {...game.data} />
+                            <Project url={projectUrl(game, locale)} {...game.data} />
                         ))
                     }
                 </div>
@@ -50,7 +58,7 @@ const movies = await getProjects("movies");
                     class="text-3xl dark:text-white text-blacktext"
                     name="code"
                 />
-                <Heading text="Softwares" level={2} size={3} />
+                <Heading text={t.projects.softwares} level={2} size={3} />
             </div>
 
             <section class="relative pt-8 pb-8 max-2xl:px-8 max-md:pt-4 max-sm:px-4">
@@ -60,7 +68,7 @@ const movies = await getProjects("movies");
                 >
                     {
                         softwares.map((software) => (
-                            <Project url={projectUrl(software)} {...software.data} />
+                            <Project url={projectUrl(software, locale)} {...software.data} />
                         ))
                     }
                 </div>
@@ -75,7 +83,7 @@ const movies = await getProjects("movies");
                     class="text-3xl dark:text-white text-blacktext"
                     name="movies"
                 />
-                <Heading text="Movies" level={2} size={3} />
+                <Heading text={t.projects.movies} level={2} size={3} />
             </div>
 
             <section class="relative pt-8 pb-8 max-2xl:px-8 max-md:pt-4 max-sm:px-4">
@@ -85,7 +93,7 @@ const movies = await getProjects("movies");
                 >
                     {
                         movies.map((movie) => (
-                            <Project url={projectUrl(movie)} {...movie.data} />
+                            <Project url={projectUrl(movie, locale)} {...movie.data} />
                         ))
                     }
                 </div>
