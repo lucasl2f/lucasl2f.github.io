@@ -23,7 +23,7 @@ Lately, I’ve been building a small honey shop project called Mel Vô Luis, and
 What made this project interesting to me is that it sits in a very practical space. It’s not a demo app built just to test a framework. It’s a real ordering flow: customers browse products, add them to a cart, fill in their delivery information, and submit an order. On the other side, there is an admin panel where orders can be tracked and updated.
 
 <div>
-<img width="400" src="/images/blog/melvoluis_client_1.png" />
+<img width="400" src="/images/blog/melvoluis_client_1.png" alt="Mel Vô Luis storefront listing honey jars with their sizes and prices" />
 <br />
 </div>
 
@@ -35,7 +35,7 @@ I wanted to keep the MVP as small as possible. No user accounts, no complicated 
 That also meant resisting the temptation to overengineer. Instead of chasing a “perfect” architecture from day one, I focused on getting a complete flow working end to end: product selection, cart, order submission, database persistence, and a basic admin view. Once that loop worked, it became much easier to improve the UI and the internal structure piece by piece.
 
 <div>
-<img width="400" src="/images/blog/melvoluis_client_2.png" />
+<img width="400" src="/images/blog/melvoluis_client_2.png" alt="Product page for a 1 kg honey jar, with honey type options and an add to cart button" />
 <br />
 </div>
 
@@ -47,13 +47,13 @@ For the frontend, I used React with TypeScript and a mobile-first UI approach. T
 For deployment, the frontends are published on Vercel, which turned out to be a good fit for the project. The backend originally ran on a Raspberry Pi setup, and later I moved toward a Vercel-based API approach to avoid the browser and networking friction that came from exposing a local service publicly.
 
 <div>
-<img src="/images/blog/melvoluis_admin_1.png" />
+<img src="/images/blog/melvoluis_admin_1.png" alt="Admin panel showing a pending order with its items, total and delivery actions" />
 <p align="center">Admin panel</p>
 <br />
 </div>
 
 <div>
-<img src="/images/blog/melvoluis_telegram_1.png" />
+<img src="/images/blog/melvoluis_telegram_1.png" alt="Telegram message announcing a new order, with the customer, address, items and total" />
 <p align="center">Telegram message</p>
 <br />
 </div>

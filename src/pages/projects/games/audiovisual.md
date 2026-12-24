@@ -9,7 +9,7 @@ image:
   alt: "Thumbnail of Produzindo Audiovisual game."
 ---
 <div>
-<img src="/images/projects/produzindo_av.jpg" />
+<img src="/images/projects/produzindo_av.jpg" alt="Pixel art video studio with a presenter at a desk, lights, a camera and crew" />
 <br />
 </div>
 

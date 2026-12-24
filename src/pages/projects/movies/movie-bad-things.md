@@ -11,7 +11,7 @@ image:
 ---
 
 <div>
-<img src="/images/projects/movie-bad-things.jpg" />
+<img src="/images/projects/movie-bad-things.jpg" alt="Black and white still from Bad Things: a woman swinging from a pole" />
 <br />
 </div>
 

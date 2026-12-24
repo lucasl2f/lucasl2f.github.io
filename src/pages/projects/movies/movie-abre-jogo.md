@@ -10,7 +10,7 @@ image:
 ---
 
 <div>
-<img src="/images/projects/movie-abre-jogo.jpg" />
+<img src="/images/projects/movie-abre-jogo.jpg" alt="Still from Abre o Jogo: a man holding a clipboard on an outdoor sofa" />
 <br />
 </div>
 
