@@ -11,7 +11,7 @@ image:
 ---
 
 <div>
-<img src="/images/projects/movie-bad-things.jpg" />
+<img src="/images/projects/movie-bad-things.jpg" alt="Black and white still from Bad Things: a woman swinging from a pole" />
 <br />
 </div>
 
@@ -21,6 +21,6 @@ Houndmouth - Casino (Bad Things).
 
 A girl and her group of friends go to a Brazilian bar. The use of B&W images visually represents the girl’s inner thoughts, whose sense of liberation invades the main narrative making all the characters behave in an uncontrolled way.
 
-## 🧩 Rule
+## 🧩 Role
 
 - Camera operator

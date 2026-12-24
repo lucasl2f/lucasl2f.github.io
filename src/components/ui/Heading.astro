@@ -3,18 +3,20 @@ interface Props {
     text?: string;
     textGradient?: string;
     level?: 1 | 2 | 3;
+    /** Visual size, when it should differ from the heading level */
+    size?: 1 | 2 | 3;
     className?: string;
 }
 
-const { text = "", textGradient = "", level = 1, className = "" } = Astro.props;
+const { text = "", textGradient = "", level = 1, size = level, className = "" } = Astro.props;
 
 const Tag = `h${level}`;
 ---
 
 <Tag class:list={[
     "font-extrabold text-4xl max-xl:text-3xl",
-    level === 2 && "max-md:text-3xl ",
-    level === 3 && "max-md:text-xl ",
+    size === 2 && "max-md:text-3xl ",
+    size === 3 && "max-md:text-xl ",
     "dark:text-white text-blacktext",
     className
 ]}>
@@ -27,7 +29,7 @@ const Tag = `h${level}`;
     {textGradient && (
         <b
             class:list={[
-                "bg-gradient-to-r from-riptide-500 to-mint-400 dark:from-riptide-500 dark:to-mint-500 text-transparent bg-clip-text",
+                "bg-gradient-to-r from-riptide-700 to-mint-700 dark:from-riptide-500 dark:to-mint-500 text-transparent bg-clip-text",
                 level === 1 
             ]}
         >{textGradient}</b>

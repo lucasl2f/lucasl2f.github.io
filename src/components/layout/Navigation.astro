@@ -1,5 +1,6 @@
 ---
 import Social from "../ui/Social.astro";
+import { normalizePath } from "../../utils/path";
 
 const { items = [] }: { items: (keyof typeof menu)[] } = Astro.props as {
     items: (keyof typeof menu)[];
@@ -19,19 +20,21 @@ const menu = {
 // Common base classes
 const baseClasses = {
     nav: "nav-links flex w-full justify-center gap-6 max-md:gap-3 max-md:py-6",
-    link: "px-2 py-2 transition-all hover:text-mint-300 max-md:mx-auto max-md:w-full max-md:px-6 max-md:py-2 ",
+    link: "px-2 py-2 transition-all hover:text-mint-700 dark:hover:text-mint-300 max-md:mx-auto max-md:w-full max-md:px-6 max-md:py-2 ",
     socialContainer: "flex items-center justify-center gap-5 md:hidden",
 } as const;
 ---
 
 <script>
+    import { normalizePath } from "../../utils/path";
+
     document.addEventListener("DOMContentLoaded", () => {
         const isHome = window.location.pathname === "/";
 
         // Classes for link states
         const linkClasses = {
             active: [
-                "text-mint-500",
+                "text-mint-700",
                 "dark:text-mint-400",
                 "font-bold",
                 "[text-shadow:_1px_1px_11px_rgba(208,251,229,0.7)]",
@@ -52,13 +55,13 @@ const baseClasses = {
         }
 
         function updateActiveLink() {
-            const currentPath = window.location.pathname;
+            const currentPath = normalizePath(window.location.pathname);
             const currentHash = window.location.hash
                 ? `#${window.location.hash.substring(1)}`
                 : "";
 
-            document.querySelectorAll("nav a").forEach((link) => {
-                const path = link.getAttribute("data-path");
+            document.querySelectorAll("nav a[data-path]").forEach((link) => {
+                const path = normalizePath(link.getAttribute("data-path") ?? "");
                 toggleLinkClasses(
                     link,
                     path === currentPath || path === currentHash,
@@ -70,7 +73,7 @@ const baseClasses = {
             if (!isHome) return;
 
             const sections = document.querySelectorAll("section[id]");
-            const navLinks = document.querySelectorAll("nav a");
+            const navLinks = document.querySelectorAll("nav a[data-path]");
 
             const observerOptions = {
                 root: null,
@@ -104,7 +107,7 @@ const baseClasses = {
     });
 </script>
 
-<nav class={baseClasses.nav} aria-label="Main Navigation">
+<nav id="mobile-menu" class={baseClasses.nav} aria-label="Main Navigation">
     {
         items.map((key: string) => {
             const item = menu[key as keyof typeof menu];
@@ -116,7 +119,10 @@ const baseClasses = {
                     class={baseClasses.link}
                     data-path={item.path}
                     aria-current={
-                        item.path === Astro.url.pathname ? "page" : undefined
+                        normalizePath(item.path) ===
+                        normalizePath(Astro.url.pathname)
+                            ? "page"
+                            : undefined
                     }
                 >
                     {item.name}
@@ -130,10 +136,11 @@ const baseClasses = {
         role="group"
         aria-label="Social Media Links"
     >
-        <Social link="https://github.com/lucasl2f" iconName="github" />
+        <Social link="https://github.com/lucasl2f" iconName="github" label="GitHub" />
         <Social
             link="https://www.linkedin.com/in/lffonseca/"
             iconName="devicon:linkedin"
+            label="LinkedIn"
         />
     </div>
 </nav>

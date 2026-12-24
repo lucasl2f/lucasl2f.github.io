@@ -19,7 +19,7 @@ const isMail = link.startsWith("mailto:") || link === "#email";
 ---
 
 <a 
-    class="hover:text-mint-300 hover:scale-150 transition-all" 
+    class="hover:text-mint-600 dark:hover:text-mint-300 hover:scale-150 transition-all" 
     target={isMail ? undefined : "_blank"}
     href={link}
     rel={isMail ? undefined : "noopener noreferrer"}

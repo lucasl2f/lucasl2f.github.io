@@ -22,6 +22,6 @@ Working on the Bunch app was a fantastic opportunity to dive deep into multiplay
 
 Over the course of three years, I was part of the team that developed several mini-games, over 10 public hangout spaces, various home environments (including a decorating system), and full character customization.
 
-## 🧩 Rule
+## 🧩 Role
 
 - Unity / Quantum developer

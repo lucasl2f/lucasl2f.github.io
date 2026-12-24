@@ -12,6 +12,6 @@ image:
 
 Terra à Vista is a course completion work by Image and Sound students at the Federal University of São Carlos. A digital game that combines adventure and strategy with comical characters that guarantee fun from start to finish!
 
-## 🧩 Rule
+## 🧩 Role
 
 - 2D Animator

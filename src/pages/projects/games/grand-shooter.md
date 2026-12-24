@@ -23,6 +23,6 @@ Working in a small studio meant constantly switching hats to build whatever was 
 
 Grand Shooter was a true game-changer for my career, and I'm incredibly proud to have been part of a project downloaded more than 1.1 million times.
 
-## 🧩 Rule
+## 🧩 Role
 
 - Unity Developer

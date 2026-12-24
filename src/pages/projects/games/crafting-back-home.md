@@ -23,6 +23,6 @@ Crafting Back Home actually started as a clicker game, but I was really curious 
 There’s still a massive pile of potential improvements sitting on my GitHub, but the game is done. Let's move to the next one.
 
 
-## 🧩 Rule
+## 🧩 Role
 
 - Solo indie developer

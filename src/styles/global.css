@@ -108,7 +108,8 @@ a.inline-block.leading-5.pl-12{
 }
 
 .markdown a {
-	@apply text-xl max-md:text-lg font-semibold dark:!text-riptide-300 !text-mint-500 underline hover:!text-riptide-400 transition-all;
+	@apply text-xl max-md:text-lg font-semibold dark:!text-riptide-300 !text-mint-700 underline hover:!text-mint-900 dark:hover:!text-riptide-400 transition-all;
+	overflow-wrap: anywhere;
 }
 
 .markdown ol{
@@ -184,7 +185,7 @@ a.inline-block.leading-5.pl-12{
   }
 
 .expanded {
-	@apply transition-all duration-700 w-full !flex !flex-col left-0 top-full mt-4 absolute shadow-xl  dark:text-zinc-300 bg-gradient-to-t from-white to-white/90 dark:from-zinc-950 dark:to-zinc-950/80 bg-clip-padding backdrop-filter backdrop-blur backdrop-saturate-100 backdrop-contrast-100;
+	@apply transition-all duration-700 w-full !flex !flex-col left-0 top-full mt-4 absolute shadow-xl  dark:text-zinc-300 bg-white dark:bg-zinc-950;
 }
 
 
@@ -207,6 +208,17 @@ a.inline-block.leading-5.pl-12{
   
 * {
 	box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }
 
 

@@ -8,7 +8,8 @@ interface Props {
     linkEnabled?: boolean;
 }
 
-const { size = "md", lang, linkEnabled = true } = Astro.props as Props;
+// Links are opt-in: there are no /blog/techs/ pages yet
+const { size = "md", lang, linkEnabled = false } = Astro.props as Props;
 
 const baseClasses = {
     container: [
@@ -49,17 +50,13 @@ const getIconContainerClasses = () => {
             class="cursor-pointer"
             href={`/blog/techs/${lang}`}
             aria-label={`View articles about ${selectedLanguage.name}`}
-            role="link"
         >
             <span
                 class={getContainerClasses()}
-                role="presentation"
-                aria-hidden="true"
             >
                 <div
                     class={getIconContainerClasses()}
-                    role="img"
-                    aria-label={`${selectedLanguage.name} icon`}
+                    aria-hidden="true"
                 >
                     <Icon class="!w-full" name={selectedLanguage.iconName} />
                 </div>
@@ -69,13 +66,10 @@ const getIconContainerClasses = () => {
     ) : (
         <span
             class={`${getContainerClasses()} cursor-default`}
-            role="presentation"
-            aria-hidden="true"
         >
             <div
                 class={getIconContainerClasses()}
-                role="img"
-                aria-label={`${selectedLanguage.name} icon`}
+                aria-hidden="true"
             >
                 <Icon class="!w-full" name={selectedLanguage.iconName} />
             </div>
