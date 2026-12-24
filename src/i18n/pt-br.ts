@@ -8,7 +8,7 @@ export const ptBr: Dictionary = {
         description: "Boas-vindas ao portfólio de Lucas Fonseca",
         imageAlt: "Imagem padrão do portfólio",
         ogLocale: "pt_BR",
-        homeDescription: "Desenvolvimento de jogos",
+        homeDescription: "Desenvolvimento de jogos e software",
     },
     profileAlt: "Foto de Lucas Fonseca",
     skipToContent: "Pular para o conteúdo",
@@ -37,7 +37,7 @@ export const ptBr: Dictionary = {
     },
     hero: {
         label: "Perfil profissional e apresentação",
-        role: "Game Developer",
+        role: "Game & Software Developer",
         with: "com",
         years: "mais de 10 anos de experiência",
         passion: " e paixão por jogos, código e arte.",

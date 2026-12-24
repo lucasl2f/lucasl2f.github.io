@@ -6,7 +6,7 @@ export const en = {
         description: "Welcome to the portfolio of Lucas Fonseca",
         imageAlt: "Default image of portfolio",
         ogLocale: "en_US",
-        homeDescription: "Game Developer",
+        homeDescription: "Game & Software Developer",
     },
     profileAlt: "Photo of Lucas Fonseca",
     skipToContent: "Skip to content",
@@ -35,7 +35,7 @@ export const en = {
     },
     hero: {
         label: "Professional profile and introduction",
-        role: "Game Developer",
+        role: "Game & Software Developer",
         with: "with",
         years: "10+ years of experience",
         passion: ", passionate about games, code and art.",
