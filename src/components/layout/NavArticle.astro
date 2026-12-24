@@ -59,7 +59,7 @@ const { title } = Astro.props;
       // Smooth scroll when clicking on a link
       link.addEventListener("click", function (e) {
         e.preventDefault();
-        document.getElementById(header.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById(header.id)?.scrollIntoView({ block: "start" });
       });
     });
 
