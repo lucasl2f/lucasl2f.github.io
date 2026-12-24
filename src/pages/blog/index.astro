@@ -1,6 +1,5 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import Tags from "../../components/blog/Tags.astro";
 import ListPosts from "../../components/blog/ListPosts.astro";
 const pageTitle = "Games and projects blog";
 const description = "A place to share my projects and thoughts.";
@@ -13,7 +12,6 @@ const ogimage ={
 <Layout  pageTitle={pageTitle} description={description} ogimage={ogimage}>
 
     <h1 class="sr-only">Blog</h1>
-    <Tags />
     <div class="px-8 max-sm:px-4">
         <ListPosts all />
     </div>
