@@ -1,5 +1,4 @@
 ---
-layout:  /src/layouts/MovieLayout.astro
 title: 'Terra à vista'
 pubDate: 2014-01-01
 description: 'Teaser'

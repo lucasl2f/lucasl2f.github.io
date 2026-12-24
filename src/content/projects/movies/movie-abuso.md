@@ -1,5 +1,4 @@
 ---
-layout:  /src/layouts/MovieLayout.astro
 title: 'Abuso'
 pubDate: 2011-01-01
 description: 'Short movie'

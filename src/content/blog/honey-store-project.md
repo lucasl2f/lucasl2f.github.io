@@ -1,5 +1,4 @@
 ---
-layout: /src/layouts/MarkdownPostLayout.astro
 title: Honey store project
 author: Lucas Fonseca
 description: "Dedicated store app to sell homemade honey."

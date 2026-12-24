@@ -1,5 +1,4 @@
 ---
-layout:  /src/layouts/MovieLayout.astro
 title: 'Musikinésia'
 pubDate: 2014-01-01
 description: 'Game'

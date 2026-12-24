@@ -1,5 +1,4 @@
 ---
-layout:  /src/layouts/MovieLayout.astro
 title: 'Crafting Back Home'
 pubDate: 2025-11-15
 description: 'Game'

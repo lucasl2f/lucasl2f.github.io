@@ -1,5 +1,4 @@
 ---
-layout:  /src/layouts/MovieLayout.astro
 title: 'Grand Shooter'
 pubDate: 2017-01-01
 description: 'Game'

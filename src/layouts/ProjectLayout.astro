@@ -1,67 +1,70 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import Layout from "./Layout.astro";
 import DatePub from "../components/blog/DatePub.astro";
 import Capsule from "../components/ui/Capsule.astro";
 import Heading from "../components/ui/Heading.astro";
 import NavArticle from "../components/layout/NavArticle.astro";
 import Contact from "../components/portfolio/Contact.astro";
-const { frontmatter } = Astro.props;
+import { YouTube } from "@astro-community/astro-embed-youtube";
 
+type Props = CollectionEntry<"projects">["data"] & {
+    /** Shows `image` above the text. Otherwise it is only the card thumbnail. */
+    showCover?: boolean;
+};
+
+const {
+    title,
+    pubDate,
+    description,
+    languages,
+    youtubeLink,
+    image,
+    showCover = false,
+} = Astro.props;
 ---
 
-
-<Layout
-  pageTitle={frontmatter.title}
-  description={frontmatter.description}
-  ogimage={frontmatter.image}
->
-  <section
-    class="relative mx-auto px-8 max-sm:px-4 flex flex-row justify-center gap-6"
-  >
-    <div class="w-64 max-xl:hidden"></div>
-    <article
-      class="flex flex-col gap-8 max-w-3xl max-md:w-full pb-10 pt-8 mt-8 px-14 max-md:px-10 max-sm:px-4  dark:bg-transparent bg-white dark:border-0 border border-neutral-100 rounded-2xl"
+<Layout pageTitle={title} description={description} ogimage={image}>
+    <section
+        class="relative mx-auto px-8 max-sm:px-4 flex flex-row justify-center gap-6"
     >
-      <header class="flex flex-col gap-4" id="start">
-        <div class="flex gap-2 flex-wrap">
-          {
-            frontmatter.languages.map((language: string) => (
-              <Capsule linkEnabled={false} lang={language} />
-            ))
-          }
-        </div>
+        <div class="w-64 max-xl:hidden"></div>
+        <article
+            class="flex flex-col gap-8 max-w-3xl max-md:w-full pb-10 pt-8 mt-8 px-14 max-md:px-10 max-sm:px-4 dark:bg-transparent bg-white dark:border-0 border border-neutral-100 rounded-2xl"
+        >
+            <header class="flex flex-col gap-4" id="start">
+                <div class="flex gap-2 flex-wrap">
+                    {languages.map((language) => <Capsule lang={language} />)}
+                </div>
 
-        <DatePub date={frontmatter.pubDate} />
+                <DatePub date={pubDate} />
 
-        <Heading text={frontmatter.title} />
+                <Heading text={title} />
+            </header>
 
+            {
+                showCover && (
+                    <figure>
+                        <img
+                            class="w-full rounded-xl"
+                            src={image.url}
+                            alt={image.alt}
+                        />
+                    </figure>
+                )
+            }
 
-      </header>
+            {youtubeLink && <YouTube id={youtubeLink} />}
 
-      <figure>
-        {
-          frontmatter.image?.url && (
-            <img
-              class="w-full rounded-xl"
-              src={frontmatter.image.url}
-              alt={frontmatter.image.alt || "Article image"}
-            />
-          )
-        }
-      </figure>
-
-      <div class="markdown " id="content">
-        <slot />
-      </div>
-
-    </article>
-    <NavArticle title={frontmatter.title} />
-  </section>
-  <div
-    class="flex flex-col gap-6 max-w-4xl max-lg:py-2 py-3 max-xl:py-2 mx-auto"
-  >
-
-
-  </div>
-  <Contact />
+            <div class="markdown" id="content">
+                <slot />
+            </div>
+        </article>
+        <NavArticle title={title} />
+    </section>
+    <div
+        class="flex flex-col gap-6 max-w-4xl max-lg:py-2 py-3 max-xl:py-2 mx-auto"
+    >
+    </div>
+    <Contact />
 </Layout>
