@@ -25,7 +25,7 @@ npm run check    # Astro type check
 - `src/pages/` — pages and routes
 - `src/layouts/` — page, project and post layouts
 - `src/components/` — UI, layout, portfolio and blog components
-- `public/images/` — static images
+- `public/images/` — static images, at most 200 KB each
 
 ## Adding content
 
@@ -66,5 +66,7 @@ imageAlt: "Miniatura do jogo My Game."
 Without a translation, the Portuguese page shows the English text. A translation that matches no English file stops the build.
 
 ## Deployment
+
+Pull requests run lint, the type check, a build and an image size limit (`.github/workflows/ci.yml`).
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages.
