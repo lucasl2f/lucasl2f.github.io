@@ -1,5 +1,4 @@
 ---
-layout:  /src/layouts/MovieLayout.astro
 title: 'Rocket Lander'
 pubDate: 2025-09-15
 description: 'Game'

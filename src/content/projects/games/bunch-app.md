@@ -1,5 +1,4 @@
 ---
-layout:  /src/layouts/MovieLayout.astro
 title: 'Bunchverse'
 pubDate: 2022-01-01
 description: 'Game'

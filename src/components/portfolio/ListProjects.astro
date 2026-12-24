@@ -1,13 +1,8 @@
 ---
 import Project from "./Project.astro";
-import { byDateDesc, type ContentPage } from "../../utils/content";
-// { eager: true } loads the content immediately
-const matches = import.meta.glob<ContentPage>(
-    ["../../pages/projects/games/*.md", "../../pages/projects/games/*.mdx"],
-    { eager: true },
-);
-// Sort by descending date (most recent first)
-const allGames = Object.values(matches).sort(byDateDesc);
+import { getProjects, projectUrl } from "../../utils/content";
+
+const games = await getProjects("games");
 ---
 
 <section class="relative pt-8 pb-8 max-2xl:px-8 max-sm:px-0 max-md:pt-4">
@@ -20,18 +15,9 @@ const allGames = Object.values(matches).sort(byDateDesc);
         class="mx-auto max-w-7xl grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-5 p-2 py-2 overflow-hidden transition-[max-height] duration-500 ease-in-out"
     >
         {
-            allGames
-                // .slice(0, 4)
-                .map((post) => (
-                    <Project
-                        url={post.url}
-                        title={post.frontmatter.title}
-                        description={post.frontmatter.description}
-                        date={post.frontmatter.pubDate}
-                        languages={post.frontmatter.languages}
-                        image={post.frontmatter.image}
-                    />
-                ))
+            games.map((game) => (
+                <Project url={projectUrl(game)} {...game.data} />
+            ))
         }
     </div>
 </section>

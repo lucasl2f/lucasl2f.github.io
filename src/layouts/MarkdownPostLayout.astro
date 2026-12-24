@@ -7,12 +7,17 @@ import NavArticle from "../components/layout/NavArticle.astro";
 import ListPosts from "../components/blog/ListPosts.astro";
 import NavigationArticles from "../components/layout/NavigationArticles.astro";
 import Share from "../components/ui/Share.astro";
-const { frontmatter } = Astro.props;
+import Heading from "../components/ui/Heading.astro";
+import type { CollectionEntry } from "astro:content";
+
+type Props = CollectionEntry<"blog">["data"];
+
+const { title, author, description, image, pubDate, tags, languages } =
+    Astro.props;
 const currentUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
 const tweetText = encodeURIComponent(
-    `"${frontmatter.title}" - by ${frontmatter.author} `,
+    `"${title}" - by ${author} `,
 );
-import Heading from "../components/ui/Heading.astro";
 ---
 
 <script>
@@ -62,9 +67,9 @@ import Heading from "../components/ui/Heading.astro";
 </script>
 
 <Layout
-    pageTitle={frontmatter.title}
-    description={frontmatter.description}
-    ogimage={frontmatter.image}
+    pageTitle={title}
+    description={description}
+    ogimage={image}
 >
     <section
         class="relative mx-auto px-8 max-sm:px-4 flex flex-row justify-center gap-6"
@@ -76,21 +81,21 @@ import Heading from "../components/ui/Heading.astro";
             <header class="flex flex-col gap-4" id="start">
                 <div class="flex gap-2 flex-wrap">
                     {
-                        frontmatter.languages.map((language: string) => (
+                        languages.map((language) => (
                             <Capsule lang={language} />
                         ))
                     }
                 </div>
                 <div class="gap-3 flex flex-wrap justify-start items-center">
                     {
-                        frontmatter.tags.map((tag: string) => (
-                            <Tag tag={tag}>{tag}</Tag>
+                        tags.map((tag) => (
+                            <Tag tag={tag} />
                         ))
                     }
                 </div>
-                <DatePub date={frontmatter.pubDate} />
+                <DatePub date={pubDate} />
 
-                <Heading text={frontmatter.title} />
+                <Heading text={title} />
 
                 <div
                     class="flex items-center max-sm:flex-col gap-2 max-sm:items-start justify-between"
@@ -104,10 +109,10 @@ import Heading from "../components/ui/Heading.astro";
                         >
                         </div>
                         <a
-                            id={frontmatter.title}
+                            id={title}
                             class="leading-0 text-sm font-semibold items-center gap-3 text-blacktext dark:text-riptide-50"
                             href="/blog"
-                            >{frontmatter.author}
+                            >{author}
                         </a>
                     </div>
                     <Share currentUrl={currentUrl} tweetText={tweetText} />
@@ -115,15 +120,7 @@ import Heading from "../components/ui/Heading.astro";
             </header>
 
             <figure>
-                {
-                    frontmatter.image?.url && (
-                        <img
-                            class="w-full rounded-xl"
-                            src={frontmatter.image.url}
-                            alt={frontmatter.image.alt || "Article image"}
-                        />
-                    )
-                }
+                <img class="w-full rounded-xl" src={image.url} alt={image.alt} />
             </figure>
 
             <div class="markdown" id="content">
@@ -131,7 +128,7 @@ import Heading from "../components/ui/Heading.astro";
             </div>
             <Share currentUrl={currentUrl} tweetText={tweetText} />
         </article>
-        <NavArticle title={frontmatter.title} />
+        <NavArticle title={title} />
     </section>
     <div
         class="flex flex-col gap-6 max-w-4xl max-lg:py-2 py-3 max-xl:py-2 mx-auto"

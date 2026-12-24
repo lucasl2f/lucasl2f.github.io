@@ -1,10 +1,8 @@
 ---
-layout:  /src/layouts/MovieLayout.astro
 title: 'Bad Things'
 pubDate: 2013-01-01
 description: 'Videoclip'
 languages: []
-youtubeLink: ""
 image:
   url: "/images/projects/movie-bad-things.jpg"
   alt: "Thumbnail of Bad Things short movie."

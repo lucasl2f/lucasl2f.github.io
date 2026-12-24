@@ -1,5 +1,4 @@
 ---
-layout:  /src/layouts/MovieLayout.astro
 title: 'Abre o Jogo'
 pubDate: 2014-01-01
 description: 'Short movie'

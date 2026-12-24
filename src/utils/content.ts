@@ -1,26 +1,25 @@
-export interface ContentImage {
-    url: string;
-    alt?: string;
-}
+import { getCollection, type CollectionEntry } from "astro:content";
 
-export interface Frontmatter {
-    title: string;
-    pubDate: string | Date;
-    description?: string;
-    author?: string;
-    image?: ContentImage;
-    tags?: string[];
-    languages?: string[];
-    youtubeLink?: string;
-}
+export type ProjectEntry = CollectionEntry<"projects">;
+export type PostEntry = CollectionEntry<"blog">;
 
-/** Shape of a page module returned by `import.meta.glob` on Markdown/MDX files. */
-export interface ContentPage {
-    url?: string;
-    frontmatter: Frontmatter;
-}
+/** Matches the folders in `src/content/projects`. */
+export type ProjectCategory = "games" | "softwares" | "movies";
 
-const time = (page: ContentPage) => new Date(page.frontmatter.pubDate).getTime();
+/** Most recent `pubDate` first; entries from the same day stay alphabetical. */
+const byDateDesc = (a: ProjectEntry | PostEntry, b: ProjectEntry | PostEntry) =>
+    b.data.pubDate.getTime() - a.data.pubDate.getTime() ||
+    a.id.localeCompare(b.id);
 
-/** Comparator: most recent `pubDate` first. */
-export const byDateDesc = (a: ContentPage, b: ContentPage) => time(b) - time(a);
+export const getProjects = async (category: ProjectCategory) => {
+    const projects = await getCollection("projects", ({ id }) =>
+        id.startsWith(`${category}/`),
+    );
+    return projects.sort(byDateDesc);
+};
+
+export const getPosts = async () =>
+    (await getCollection("blog")).sort(byDateDesc);
+
+export const projectUrl = ({ id }: ProjectEntry) => `/projects/${id}`;
+export const postUrl = ({ id }: PostEntry) => `/blog/posts/${id}`;

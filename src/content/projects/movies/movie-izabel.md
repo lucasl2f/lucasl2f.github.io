@@ -1,5 +1,4 @@
 ---
-layout:  /src/layouts/MovieLayout.astro
 title: 'Izabel'
 pubDate: 2013-01-01
 description: 'Short movie'
