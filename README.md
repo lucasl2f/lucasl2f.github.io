@@ -36,8 +36,9 @@ The file name becomes the URL: `src/content/projects/games/my-game.md` is publis
 ---
 title: "My Game"
 pubDate: 2026-01-31
-description: "Game"
+description: "A one-line summary for the card and search engines."
 languages: ["godot"] # keys from src/utils/languages.ts
+kind: "short" # movies only: short, videoclip or teaser
 youtubeLink: "https://youtu.be/VIDEO_ID" # optional
 image:
   url: "/images/projects/my-game.jpg" # file in public/
@@ -59,7 +60,7 @@ English is served from `/` and Brazilian Portuguese from `/pt-br/`.
 ```yaml
 ---
 title: "My Game"
-description: "Jogo"
+description: "Um resumo de uma linha."
 imageAlt: "Miniatura do jogo My Game."
 ---
 ```

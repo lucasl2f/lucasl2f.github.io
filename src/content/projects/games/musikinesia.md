@@ -1,7 +1,7 @@
 ---
 title: 'Musikinésia'
 pubDate: 2014-01-01
-description: 'Game'
+description: "A serious game that helps develop basic keyboard skills."
 languages: ["unity"]
 youtubeLink: 'https://www.youtube.com/watch?v=YnNBNa7CR50'
 image:

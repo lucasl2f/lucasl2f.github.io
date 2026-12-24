@@ -1,7 +1,7 @@
 ---
 title: 'Crafting Back Home'
 pubDate: 2025-11-15
-description: 'Game'
+description: "A small time-travel game about exploring and crafting."
 languages: ["godot"]
 youtubeLink: 'https://www.youtube.com/watch?v=1OChBZ7sBtU'
 image:

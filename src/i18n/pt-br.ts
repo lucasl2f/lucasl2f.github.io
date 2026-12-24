@@ -127,6 +127,11 @@ export const ptBr: Dictionary = {
         games: "Jogos",
         softwares: "Software",
         movies: "Filmes",
+        kinds: {
+            short: "Curta-metragem",
+            videoclip: "Videoclipe",
+            teaser: "Teaser",
+        },
     },
     contact: {
         title: "Tem uma ideia de jogo?",

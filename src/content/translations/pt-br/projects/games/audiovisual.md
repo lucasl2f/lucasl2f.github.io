@@ -1,6 +1,6 @@
 ---
 title: "Produzindo Audiovisual"
-description: "Jogo"
+description: "Um jogo de aventura que ensina educadores a produzir videoaulas."
 imageAlt: "Miniatura do jogo Produzindo Audiovisual."
 ---
 

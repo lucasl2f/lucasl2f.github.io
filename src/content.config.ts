@@ -20,7 +20,10 @@ const projects = defineCollection({
     schema: z.strictObject({
         title: z.string(),
         pubDate: z.coerce.date(),
+        /** One line, shown on the project card and to search engines. */
         description: z.string(),
+        /** Labels the movies on their cards. Names are in the dictionaries. */
+        kind: z.enum(["short", "videoclip", "teaser"]).optional(),
         languages: z.array(language),
         youtubeLink: z.url().optional(),
         image,

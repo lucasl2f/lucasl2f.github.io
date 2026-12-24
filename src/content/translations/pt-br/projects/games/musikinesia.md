@@ -1,6 +1,6 @@
 ---
 title: "Musikinésia"
-description: "Jogo"
+description: "Um jogo sério para desenvolver habilidades básicas no teclado."
 imageAlt: "Miniatura do jogo Musikinésia."
 ---
 

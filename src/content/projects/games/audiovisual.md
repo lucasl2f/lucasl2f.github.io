@@ -1,7 +1,7 @@
 ---
 title: 'Produzindo Audiovisual'
 pubDate: 2013-01-01
-description: 'Game'
+description: "An adventure game that teaches educators to make video lessons."
 languages: ["unity"]
 image:
   url: "/images/projects/produzindo_av.jpg"

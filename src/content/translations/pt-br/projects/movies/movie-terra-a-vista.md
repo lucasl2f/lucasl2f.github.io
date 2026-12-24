@@ -1,6 +1,6 @@
 ---
 title: "Terra à vista"
-description: "Teaser"
+description: "Teaser de um jogo de aventura e estratégia feito na universidade."
 imageAlt: "Miniatura do teaser de Terra à Vista."
 ---
 

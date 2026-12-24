@@ -118,6 +118,11 @@ export const en = {
         games: "Games",
         softwares: "Softwares",
         movies: "Movies",
+        kinds: {
+            short: "Short movie",
+            videoclip: "Videoclip",
+            teaser: "Teaser",
+        },
     },
     contact: {
         title: "Do you have a game idea?",

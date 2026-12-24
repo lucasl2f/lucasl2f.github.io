@@ -1,6 +1,6 @@
 ---
 title: "Izabel"
-description: "Curta-metragem"
+description: "Documentário sobre um bairro fundado por ex-escravizados."
 imageAlt: "Miniatura do curta-metragem Izabel."
 ---
 

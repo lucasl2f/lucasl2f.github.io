@@ -1,7 +1,7 @@
 ---
 title: 'Rocket Lander'
 pubDate: 2025-09-15
-description: 'Game'
+description: "Pilot a rocket and try to achieve the perfect touchdown."
 languages: ["godot"]
 youtubeLink: 'https://youtu.be/JUF3M92Xawg'
 image:

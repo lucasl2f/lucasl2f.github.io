@@ -1,6 +1,6 @@
 ---
 title: "Abre o Jogo"
-description: "Curta-metragem"
+description: "Sob pressão, o técnico de uma seleção busca ajuda psicológica."
 imageAlt: "Miniatura do curta-metragem Abre o Jogo."
 ---
 

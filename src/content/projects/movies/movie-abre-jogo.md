@@ -1,7 +1,8 @@
 ---
 title: 'Abre o Jogo'
 pubDate: 2014-01-01
-description: 'Short movie'
+kind: short
+description: "A struggling national team coach seeks help from a psychologist."
 languages: []
 image:
   url: "/images/projects/movie-abre-jogo.jpg"

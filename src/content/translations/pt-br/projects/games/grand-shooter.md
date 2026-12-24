@@ -1,6 +1,6 @@
 ---
 title: "Grand Shooter"
-description: "Jogo"
+description: "Um shooter on-rails com mais de 1,1 milhão de downloads."
 imageAlt: "Miniatura do jogo Grand Shooter."
 ---
 

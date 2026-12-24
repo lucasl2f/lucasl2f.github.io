@@ -1,7 +1,7 @@
 ---
 title: 'Bunchverse'
 pubDate: 2022-01-01
-description: 'Game'
+description: "Watch videos, play games and explore a 3D world with friends."
 languages: ["unity"]
 youtubeLink: 'https://youtu.be/kPbdj8A-Oh8'
 image:

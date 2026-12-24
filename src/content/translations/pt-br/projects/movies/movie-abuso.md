@@ -1,6 +1,6 @@
 ---
 title: "Abuso"
-description: "Curta-metragem"
+description: "Em uma escola particular, um boato cresce a cada minuto."
 imageAlt: "Miniatura do curta-metragem Abuso."
 ---
 

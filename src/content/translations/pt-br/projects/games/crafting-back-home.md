@@ -1,6 +1,6 @@
 ---
 title: "Crafting Back Home"
-description: "Jogo"
+description: "Um pequeno jogo de exploração e criação com viagem no tempo."
 imageAlt: "Miniatura do jogo Crafting Back Home."
 ---
 

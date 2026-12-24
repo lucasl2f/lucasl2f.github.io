@@ -1,6 +1,6 @@
 ---
 title: "Bad Things"
-description: "Videoclipe"
+description: "Uma noite em um bar brasileiro, ao som de Houndmouth."
 imageAlt: "Miniatura do videoclipe Bad Things."
 ---
 

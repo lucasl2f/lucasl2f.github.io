@@ -1,7 +1,8 @@
 ---
 title: 'Bad Things'
 pubDate: 2013-01-01
-description: 'Videoclip'
+kind: videoclip
+description: "A night out at a Brazilian bar, set to a Houndmouth song."
 languages: []
 image:
   url: "/images/projects/movie-bad-things.jpg"

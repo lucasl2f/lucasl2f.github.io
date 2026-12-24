@@ -1,7 +1,7 @@
 ---
 title: 'Grand Shooter'
 pubDate: 2017-01-01
-description: 'Game'
+description: "An on-rails shooter with over 1.1 million downloads."
 languages: ["unity"]
 youtubeLink: 'https://www.youtube.com/watch?v=UI06yRco4S4'
 image:

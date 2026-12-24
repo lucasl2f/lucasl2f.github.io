@@ -1,6 +1,6 @@
 ---
 title: "Rocket Lander"
-description: "Jogo"
+description: "Pilote um foguete e tente fazer o pouso perfeito."
 imageAlt: "Miniatura do jogo Rocket Lander."
 ---
 
