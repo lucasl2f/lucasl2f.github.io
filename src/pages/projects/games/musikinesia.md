@@ -11,10 +11,10 @@ image:
 ---
 
 **Musikinésia** tells the magical and comic history of Tom, a suburban boy who discovers a keyboard endowed with telekinetic abilities in his attic.
-It's a serious game that works as a additional tool to develop basic keyboard skills.
+It's a serious game that works as an additional tool to develop basic keyboard skills.
 
 Play it on a Windows machine on: https://www.loa.ufscar.br/musikinesia.html
 
-## 🧩 Rule
+## 🧩 Role
 
 - Game Developer Intern

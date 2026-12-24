@@ -28,7 +28,7 @@ What made this project interesting to me is that it sits in a very practical spa
 </div>
 
 ### Why I built it
-My family runs a small honey business, where everything is home made. No catalogs, no data collected, no track of best seller product. My inspiration here was to create this web app to be the entrance point for new costumers and an extra tool for old ones.
+My family runs a small honey business, where everything is home made. No catalogs, no data collected, no track of best seller product. My inspiration here was to create this web app to be the entrance point for new customers and an extra tool for old ones.
 
 I wanted to keep the MVP as small as possible. No user accounts, no complicated checkout, and no unnecessary steps. A customer should be able to open the app, choose the honey they want, provide their name and address, and complete the order quickly. That simplicity shaped almost every technical and product decision in the project.
 

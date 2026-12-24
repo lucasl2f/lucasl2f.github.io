@@ -12,6 +12,6 @@ image:
 
 Augusto Ferraz is a primary school teacher at a private school. Viviane is one of his students, and she's responsible for spreading a rumor that will grow stronger every minute.
 
-## 🧩 Rule
+## 🧩 Role
 
 - 2D Animation

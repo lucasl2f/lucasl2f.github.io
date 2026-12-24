@@ -12,7 +12,7 @@ image:
 
 In São Carlos, a city known for being the last to effectively abolish slavery in Brazil, the documentary takes a tour through the Vila Izabel neighborhood to meet its former residents and understand how their life stories relate to the history of the neighborhood founded by former slaves.
 
-## 🧩 Rule
+## 🧩 Role
 
 - Video editing
 - Post-production

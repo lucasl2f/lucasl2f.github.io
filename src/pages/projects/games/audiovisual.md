@@ -17,6 +17,6 @@ image:
 
 Play it on: http://audiovisual.uab.ufscar.br/pacc/paulo/jg_audiovisual/
 
-## 🧩 Rule
+## 🧩 Role
 
 - Game Developer Intern

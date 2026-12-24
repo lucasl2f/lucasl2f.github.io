@@ -12,6 +12,6 @@ image:
 
 **Thai** is 15 years old and is beginning to understand who they are. At a party with a sibling, they have an encounter that will change their perspective on themself and the world.
 
-## 🧩 Rule
+## 🧩 Role
 
 - Camera operator

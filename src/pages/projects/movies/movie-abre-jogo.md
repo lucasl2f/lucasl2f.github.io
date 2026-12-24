@@ -18,6 +18,6 @@ Available at: https://www.dailymotion.com/video/k2mCjUeLsWi4D49wtxH
 
 Toni Ferreira is the coach of a Brazilian national team that isn't doing very well. Under pressure from the press and fans, he decides to seek help from a psychologist. That's when he meets Edson Guerra, a football enthusiast who suddenly finds himself with the opportunity to learn about and participate in the behind-the-scenes world of football.
 
-## 🧩 Rule
+## 🧩 Role
 
 - Director of Photography
