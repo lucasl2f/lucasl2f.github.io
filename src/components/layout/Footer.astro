@@ -1,11 +1,10 @@
 ---
 import Social from "../ui/Social.astro";
 import { useTranslations } from "../../i18n";
+import { social } from "../../data/social";
 
 const t = useTranslations(Astro.currentLocale);
 
-const github = "https://github.com/lucasl2f";
-const linkedin = "https://www.linkedin.com/in/lffonseca/";
 ---
 
 <footer
@@ -28,12 +27,12 @@ const linkedin = "https://www.linkedin.com/in/lffonseca/";
                 label={t.footer.email}
             />
             <Social
-                link={github}
+                link={social.github}
                 iconName="github"
                 label={t.footer.github}
             />
             <Social
-                link={linkedin}
+                link={social.linkedin}
                 iconName="devicon:linkedin"
                 label={t.footer.linkedin}
             />

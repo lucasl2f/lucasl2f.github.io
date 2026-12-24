@@ -4,10 +4,8 @@ import ThemeIcon from "../ui/ThemeIcon.astro";
 import Social from "../ui/Social.astro";
 import LanguageSwitch from "../ui/LanguageSwitch.astro";
 import { useTranslations } from "../../i18n";
+import { social } from "../../data/social";
 import { Icon } from "astro-icon/components";
-
-const github = "https://github.com/lucasl2f";
-const linkedin = "https://www.linkedin.com/in/lffonseca/";
 
 const navItems = ["home", "experience", "projects", "about", "blog"] as const;
 
@@ -33,8 +31,8 @@ const t = useTranslations(Astro.currentLocale);
             <div
                 class="max-md:hidden flex items-center justify-center gap-5"
             >
-                <Social link={github} iconName="github" label="GitHub" />
-                <Social link={linkedin} iconName="devicon:linkedin" label="LinkedIn" />
+                <Social link={social.github} iconName="github" label="GitHub" />
+                <Social link={social.linkedin} iconName="devicon:linkedin" label="LinkedIn" />
             </div>
         </div>
         <div class="flex items-center gap-5 text-xl md:pl-5">

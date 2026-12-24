@@ -18,8 +18,6 @@ export default defineConfig({
             defaultLocale: "en",
             locales: { en: "en", "pt-br": "pt-BR" },
         },
-        filter: (page) =>
-            !page.includes("/blog/tags") && !page.includes("/blog/techs"),
     }), mdx()],
 
     vite: {

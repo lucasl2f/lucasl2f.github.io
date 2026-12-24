@@ -2,6 +2,7 @@
 import Social from "../ui/Social.astro";
 import { normalizePath } from "../../utils/path";
 import { localizePath, useTranslations } from "../../i18n";
+import { social } from "../../data/social";
 
 const locale = Astro.currentLocale;
 const t = useTranslations(locale);
@@ -146,9 +147,9 @@ const baseClasses = {
         role="group"
         aria-label={t.nav.socialLinks}
     >
-        <Social link="https://github.com/lucasl2f" iconName="github" label="GitHub" />
+        <Social link={social.github} iconName="github" label="GitHub" />
         <Social
-            link="https://www.linkedin.com/in/lffonseca/"
+            link={social.linkedin}
             iconName="devicon:linkedin"
             label="LinkedIn"
         />

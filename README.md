@@ -21,6 +21,7 @@ npm run check    # Astro type check
 
 - `src/content/` — projects (`projects/{games,movies,softwares}`), blog posts (`blog`), standalone pages (`pages`) and their `translations`, in Markdown or MDX
 - `src/i18n/` — interface text per language and the locale helpers
+- `src/data/` — profile links
 - `src/content.config.ts` — the frontmatter fields each of those accepts
 - `src/pages/` — pages and routes
 - `src/layouts/` — page, project and post layouts
