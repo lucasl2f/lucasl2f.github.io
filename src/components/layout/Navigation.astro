@@ -1,5 +1,6 @@
 ---
 import Social from "../ui/Social.astro";
+import { normalizePath } from "../../utils/path";
 
 const { items = [] }: { items: (keyof typeof menu)[] } = Astro.props as {
     items: (keyof typeof menu)[];
@@ -25,6 +26,8 @@ const baseClasses = {
 ---
 
 <script>
+    import { normalizePath } from "../../utils/path";
+
     document.addEventListener("DOMContentLoaded", () => {
         const isHome = window.location.pathname === "/";
 
@@ -52,13 +55,13 @@ const baseClasses = {
         }
 
         function updateActiveLink() {
-            const currentPath = window.location.pathname;
+            const currentPath = normalizePath(window.location.pathname);
             const currentHash = window.location.hash
                 ? `#${window.location.hash.substring(1)}`
                 : "";
 
-            document.querySelectorAll("nav a").forEach((link) => {
-                const path = link.getAttribute("data-path");
+            document.querySelectorAll("nav a[data-path]").forEach((link) => {
+                const path = normalizePath(link.getAttribute("data-path") ?? "");
                 toggleLinkClasses(
                     link,
                     path === currentPath || path === currentHash,
@@ -70,7 +73,7 @@ const baseClasses = {
             if (!isHome) return;
 
             const sections = document.querySelectorAll("section[id]");
-            const navLinks = document.querySelectorAll("nav a");
+            const navLinks = document.querySelectorAll("nav a[data-path]");
 
             const observerOptions = {
                 root: null,
@@ -116,7 +119,10 @@ const baseClasses = {
                     class={baseClasses.link}
                     data-path={item.path}
                     aria-current={
-                        item.path === Astro.url.pathname ? "page" : undefined
+                        normalizePath(item.path) ===
+                        normalizePath(Astro.url.pathname)
+                            ? "page"
+                            : undefined
                     }
                 >
                     {item.name}
