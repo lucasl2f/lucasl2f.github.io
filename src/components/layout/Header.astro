@@ -3,7 +3,8 @@ import Navigation from "./Navigation.astro";
 import ThemeIcon from "../ui/ThemeIcon.astro";
 import Social from "../ui/Social.astro";
 import LanguageSwitch from "../ui/LanguageSwitch.astro";
-import { useTranslations } from "../../i18n";
+import { localizePath, useTranslations } from "../../i18n";
+import { normalizePath } from "../../utils/path";
 import { social } from "../../data/social";
 import { Icon } from "astro-icon/components";
 
@@ -15,6 +16,8 @@ interface Props {
 
 const { switchPath } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
+const homePath = localizePath("/", Astro.currentLocale);
+const isHome = normalizePath(Astro.url.pathname) === normalizePath(homePath);
 ---
 
 <header
@@ -25,6 +28,13 @@ const t = useTranslations(Astro.currentLocale);
     <div
         class="relative mx-auto flex max-w-7xl flex-row items-center justify-between max-xl:px-6"
     >
+        <a
+            href={homePath}
+            class="shrink-0 whitespace-nowrap text-base font-extrabold text-blacktext transition-all hover:text-mint-700 dark:text-white dark:hover:text-mint-300 max-md:mr-auto"
+            aria-current={isHome ? "page" : undefined}
+        >
+            Lucas Fonseca
+        </a>
         <Navigation items={[...navItems]} />
 
         <div class="flex items-center justify-between gap-5 text-xl">
