@@ -81,6 +81,10 @@ export const languages: Record<string, Language> = {
         name: "Python",
         iconName: "devicon:python",
     },
+    postgres: {
+        name: "PostgreSQL",
+        iconName: "devicon:postgresql",
+    },
 };
 
 export const getLanguage = (lang: string): Language => {
