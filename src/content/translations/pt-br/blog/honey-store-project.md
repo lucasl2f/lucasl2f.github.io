@@ -11,7 +11,7 @@ Ultimamente tenho construído um pequeno projeto de loja de mel chamado Mel Vô 
 O que tornou esse projeto interessante para mim é que ele é muito prático. Não é um app de demonstração feito só para testar um framework. É um fluxo de pedidos de verdade: clientes navegam pelos produtos, adicionam ao carrinho, preenchem os dados de entrega e enviam o pedido. Do outro lado, há um painel administrativo em que os pedidos podem ser acompanhados e atualizados.
 
 <div>
-<img width="400" src="/images/blog/melvoluis_client_1.png" alt="Vitrine da Mel Vô Luis listando potes de mel com seus tamanhos e preços" />
+<img loading="lazy" decoding="async" width="400" src="/images/blog/melvoluis_client_1.webp" alt="Vitrine da Mel Vô Luis listando potes de mel com seus tamanhos e preços" />
 <br />
 </div>
 
@@ -23,7 +23,7 @@ Eu queria que o MVP fosse o menor possível. Sem contas de usuário, sem checkou
 Isso também significou resistir à tentação de complicar demais. Em vez de perseguir uma arquitetura “perfeita” desde o primeiro dia, me concentrei em fazer um fluxo completo funcionar de ponta a ponta: escolha de produtos, carrinho, envio do pedido, persistência no banco de dados e uma tela básica de administração. Depois que esse ciclo funcionou, ficou muito mais fácil melhorar a interface e a estrutura interna aos poucos.
 
 <div>
-<img width="400" src="/images/blog/melvoluis_client_2.png" alt="Página de produto de um pote de mel de 1 kg, com opções de tipo de mel e um botão de adicionar ao carrinho" />
+<img loading="lazy" decoding="async" width="400" src="/images/blog/melvoluis_client_2.webp" alt="Página de produto de um pote de mel de 1 kg, com opções de tipo de mel e um botão de adicionar ao carrinho" />
 <br />
 </div>
 
@@ -35,13 +35,13 @@ No frontend, usei React com TypeScript e uma abordagem de interface mobile-first
 Para o deploy, os frontends são publicados na Vercel, que acabou sendo uma boa escolha para o projeto. O backend rodava originalmente em um Raspberry Pi e, mais tarde, migrei para uma API hospedada na Vercel para evitar os atritos de navegador e de rede que surgiam ao expor um serviço local publicamente.
 
 <div>
-<img src="/images/blog/melvoluis_admin_1.png" alt="Painel administrativo mostrando um pedido pendente com itens, total e ações de entrega" />
+<img loading="lazy" decoding="async" src="/images/blog/melvoluis_admin_1.webp" alt="Painel administrativo mostrando um pedido pendente com itens, total e ações de entrega" />
 <p align="center">Painel administrativo</p>
 <br />
 </div>
 
 <div>
-<img src="/images/blog/melvoluis_telegram_1.png" alt="Mensagem no Telegram avisando de um novo pedido, com cliente, endereço, itens e total" />
+<img loading="lazy" decoding="async" src="/images/blog/melvoluis_telegram_1.webp" alt="Mensagem no Telegram avisando de um novo pedido, com cliente, endereço, itens e total" />
 <p align="center">Mensagem no Telegram</p>
 <br />
 </div>
