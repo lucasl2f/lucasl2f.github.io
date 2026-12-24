@@ -7,8 +7,6 @@ imageAlt: "Miniatura do jogo Grand Shooter."
 **Grand Shooter** é a reinvenção do gênero on-rails shooter com pistola de luz, dos fliperamas clássicos para os aparelhos modernos.
 Você assume o controle de Joan, ex-militar que é arrastada para uma guerra muito mais pessoal quando Elliot, sua namorada, é sequestrada por uma misteriosa força inimiga. Ela precisa perseguir os culpados por uma ilha paradisíaca e salvar a namorada.
 
-Disponível na Steam: https://store.steampowered.com/app/2935780/Grand_Shooter/
-
 ## Sobre o projeto
 
 Grand Shooter foi minha primeira experiência profissional. Entrei na Grumpy Panda em 2015 de cabeça aberta, com vontade de absorver tudo o que pudesse.

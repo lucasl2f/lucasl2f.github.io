@@ -26,6 +26,24 @@ const projects = defineCollection({
         kind: z.enum(["short", "videoclip", "teaser"]).optional(),
         languages: z.array(language),
         youtubeLink: z.url().optional(),
+        /** Buttons under the title. Labels are in the dictionaries. */
+        links: z
+            .array(
+                z.strictObject({
+                    type: z.enum([
+                        "itch",
+                        "steam",
+                        "appStore",
+                        "browser",
+                        "windows",
+                        "dailymotion",
+                        "genero",
+                        "website",
+                    ]),
+                    url: z.url(),
+                }),
+            )
+            .default([]),
         image,
     }),
 });

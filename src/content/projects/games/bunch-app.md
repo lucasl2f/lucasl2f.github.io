@@ -4,16 +4,17 @@ pubDate: 2022-01-01
 description: "Watch videos, play games and explore a 3D world with friends."
 languages: ["unity"]
 youtubeLink: 'https://youtu.be/kPbdj8A-Oh8'
+links:
+  - type: appStore
+    url: "https://apps.apple.com/us/app/bunch-is-miniparty/id1294869021"
+  - type: browser
+    url: "https://www.mini.party/"
 image:
   url: "/images/projects/game-bunch.jpg"
   alt: "Thumbnail of Bunchverse app."
 ---
 
 **Bunch App / Mini Party** is an app to watch videos, play games and explore a 3D universe with your friends.
-
-Play it on iOS: https://apps.apple.com/us/app/bunch-is-miniparty/id1294869021
-
-Play it on your browser: https://www.mini.party/
 
 ## About the project
 

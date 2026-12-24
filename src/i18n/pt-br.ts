@@ -152,6 +152,16 @@ export const ptBr: Dictionary = {
         copied: "Copiado",
     },
     toc: "Índice",
+    links: {
+        itch: "Jogar no Itch.io",
+        steam: "Ver na Steam",
+        appStore: "Baixar no iOS",
+        browser: "Jogar no navegador",
+        windows: "Jogar no Windows",
+        dailymotion: "Assistir no Dailymotion",
+        genero: "Assistir no Genero",
+        website: "Visitar o site",
+    },
     playVideo: "Assistir",
     notFound: {
         heading: { text: "Página não", highlight: "encontrada" },

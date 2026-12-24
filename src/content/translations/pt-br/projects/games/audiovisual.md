@@ -11,8 +11,6 @@ imageAlt: "Miniatura do jogo Produzindo Audiovisual."
 
 **Produzindo Audiovisual** é um jogo no estilo aventura criado para ajudar educadores a aprender a produzir as próprias videoaulas e tutoriais.
 
-Jogue em: http://audiovisual.uab.ufscar.br/pacc/paulo/jg_audiovisual/
-
 ## 🧩 Função
 
 - Estágio em desenvolvimento de jogos

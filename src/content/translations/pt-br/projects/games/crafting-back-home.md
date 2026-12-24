@@ -6,8 +6,6 @@ imageAlt: "Miniatura do jogo Crafting Back Home."
 
 **Crafting Back Home** é um pequeno jogo de criação de itens com viagem no tempo, em que você explora, coleta materiais e os combina até construir a peça final.
 
-Jogue no Itch.io: https://metal2f.itch.io/crafting-back-home
-
 ## Sobre o projeto
 
 Este é meu segundo jogo feito em Godot. Depois de um mês intenso aprendendo o básico da engine no projeto anterior, senti que dava para encarar algo maior. Desta vez, o prazo foi de três meses.

@@ -40,13 +40,16 @@ description: "A one-line summary for the card and search engines."
 languages: ["godot"] # keys from src/utils/languages.ts
 kind: "short" # movies only: short, videoclip or teaser
 youtubeLink: "https://youtu.be/VIDEO_ID" # optional
+links: # optional buttons, types are listed in src/content.config.ts
+  - type: itch
+    url: "https://example.itch.io/my-game"
 image:
   url: "/images/projects/my-game.jpg" # file in public/
   alt: "Thumbnail of My Game."
 ---
 ```
 
-Blog posts go in `src/content/blog/` and are published under `/blog/posts/`. They also take `author` and `tags`, and have no `youtubeLink`.
+Blog posts go in `src/content/blog/` and are published under `/blog/posts/`. They also take `author` and `tags`, and have no `youtubeLink`, `links` or `kind`.
 
 A missing, misspelled or unknown field stops the build with a message naming the file.
 

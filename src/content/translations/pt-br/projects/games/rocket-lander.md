@@ -6,8 +6,6 @@ imageAlt: "Miniatura do jogo Rocket Lander."
 
 **Rocket Lander** é um desafio de habilidade em que você pilota um foguete por terrenos estilizados, equilibrando propulsor e gravidade para conseguir o pouso perfeito.
 
-Jogue no Itch.io: https://metal2f.itch.io/rocket-lander
-
 ## Sobre o projeto
 
 Este foi meu primeiríssimo projeto em Godot. Eu procurava uma desculpa para finalmente mergulhar na engine, e foi essa.

@@ -9,8 +9,6 @@ imageAlt: "Miniatura do videoclipe Bad Things."
 <br />
 </div>
 
-Disponível em: https://v1.genero.com///watch-video/37074
-
 Houndmouth - Casino (Bad Things).
 
 Uma jovem e seu grupo de amigos vão a um bar brasileiro. As imagens em preto e branco representam visualmente os pensamentos da jovem, cuja sensação de libertação invade a narrativa principal e faz todos os personagens agirem de forma descontrolada.
