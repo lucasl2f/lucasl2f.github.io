@@ -1,12 +1,10 @@
 ---
 title: "Crafting Back Home"
-description: "Jogo"
+description: "Um pequeno jogo de exploração e criação com viagem no tempo."
 imageAlt: "Miniatura do jogo Crafting Back Home."
 ---
 
 **Crafting Back Home** é um pequeno jogo de criação de itens com viagem no tempo, em que você explora, coleta materiais e os combina até construir a peça final.
-
-Jogue no Itch.io: https://metal2f.itch.io/crafting-back-home
 
 ## Sobre o projeto
 

@@ -25,24 +25,6 @@ const ogimage = {
 >
     <HeroIndex />
 
-    <section class="py-8 px-8 max-md:py-4 mb-4 scroll-m-16" id="experience">
-        <div class="flex flex-col pt-8 max-w-4xl mx-auto">
-            <div class="flex gap-4 items-center justify-center">
-                <Icon
-                    class="text-3xl dark:text-white text-blacktext"
-                    name="briefcase"
-                />
-                <Heading
-                    text={t.experience.heading.text}
-                    textGradient={t.experience.heading.highlight}
-                    level={2}
-                />
-            </div>
-
-            <Experience />
-        </div>
-    </section>
-
     <section class="py-8 px-8 max-sm:px-4 max-md:py-4 mb-4 scroll-m-16" id="projects">
         <div class="flex flex-col pt-8 max-w-4xl mx-auto">
             <div class="flex gap-4 items-center justify-center">
@@ -62,6 +44,24 @@ const ogimage = {
                     variant="dark"
                 />
             </div>
+        </div>
+    </section>
+
+    <section class="py-8 px-8 max-md:py-4 mb-4 scroll-m-16" id="experience">
+        <div class="flex flex-col pt-8 max-w-4xl mx-auto">
+            <div class="flex gap-4 items-center justify-center">
+                <Icon
+                    class="text-3xl dark:text-white text-blacktext"
+                    name="briefcase"
+                />
+                <Heading
+                    text={t.experience.heading.text}
+                    textGradient={t.experience.heading.highlight}
+                    level={2}
+                />
+            </div>
+
+            <Experience />
         </div>
     </section>
 </Layout>

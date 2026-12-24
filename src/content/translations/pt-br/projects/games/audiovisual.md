@@ -1,6 +1,6 @@
 ---
 title: "Produzindo Audiovisual"
-description: "Jogo"
+description: "Um jogo de aventura que ensina educadores a produzir videoaulas."
 imageAlt: "Miniatura do jogo Produzindo Audiovisual."
 ---
 
@@ -10,8 +10,6 @@ imageAlt: "Miniatura do jogo Produzindo Audiovisual."
 </div>
 
 **Produzindo Audiovisual** é um jogo no estilo aventura criado para ajudar educadores a aprender a produzir as próprias videoaulas e tutoriais.
-
-Jogue em: http://audiovisual.uab.ufscar.br/pacc/paulo/jg_audiovisual/
 
 ## 🧩 Função
 

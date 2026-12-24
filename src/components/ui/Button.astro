@@ -8,7 +8,6 @@ interface Props {
     variant?: ButtonVariant;
     ariaLabel?: string;
     disabled?: boolean;
-    isLoading?: boolean;
     isExternal?: boolean;
     class?: string;
 }
@@ -20,7 +19,6 @@ const {
     variant = "default", 
     ariaLabel,
     disabled = false,
-    isLoading = false,
     isExternal = false,
     class: className = ""
 } = Astro.props as Props;
@@ -135,8 +133,6 @@ const externalAttributes = isExternalLink ? {
     rel: 'noopener noreferrer'
 } : {};
 
-// Loading state
-const loadingText = isLoading ? 'Loading...' : text;
 ---
 
 <div
@@ -148,11 +144,9 @@ const loadingText = isLoading ? 'Loading...' : text;
         href={disabled ? '#' : link}
         aria-label={ariaLabel}
         aria-disabled={disabled}
-        aria-busy={isLoading}
         {...externalAttributes}
     >
         {iconName && <Icon name={iconName} class={iconClasses[variant]} aria-hidden="true" />}
-        {isLoading && <Icon name="mdi:loading" class="animate-spin" aria-hidden="true" />}
-        {loadingText}
+        {text}
     </a>
 </div>

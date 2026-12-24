@@ -1,7 +1,8 @@
 ---
 title: 'Terra à vista'
 pubDate: 2014-01-01
-description: 'Teaser'
+kind: teaser
+description: "Teaser for an adventure and strategy game made at university."
 languages: []
 youtubeLink: 'https://www.youtube.com/watch?v=1dU3pxnJg8o'
 image:

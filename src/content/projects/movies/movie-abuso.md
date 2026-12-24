@@ -1,7 +1,8 @@
 ---
 title: 'Abuso'
 pubDate: 2011-01-01
-description: 'Short movie'
+kind: short
+description: "At a private school, a rumor grows stronger every minute."
 languages: []
 youtubeLink: 'https://www.youtube.com/watch?v=DCweK4IpPIs'
 image:

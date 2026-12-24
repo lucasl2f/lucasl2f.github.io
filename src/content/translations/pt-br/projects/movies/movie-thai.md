@@ -1,6 +1,6 @@
 ---
 title: "Thai"
-description: "Curta-metragem"
+description: "Em uma festa, um encontro muda a forma como Thai vê o mundo."
 imageAlt: "Miniatura do curta-metragem Thai."
 ---
 

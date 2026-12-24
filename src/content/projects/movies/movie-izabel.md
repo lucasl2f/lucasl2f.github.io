@@ -1,7 +1,8 @@
 ---
 title: 'Izabel'
 pubDate: 2013-01-01
-description: 'Short movie'
+kind: short
+description: "A documentary about a neighborhood founded by former slaves."
 languages: []
 youtubeLink: 'https://www.youtube.com/watch?v=Lx-fuBsdeoI'
 image:

@@ -1,12 +1,10 @@
 ---
 title: "Rocket Lander"
-description: "Jogo"
+description: "Pilote um foguete e tente fazer o pouso perfeito."
 imageAlt: "Miniatura do jogo Rocket Lander."
 ---
 
 **Rocket Lander** é um desafio de habilidade em que você pilota um foguete por terrenos estilizados, equilibrando propulsor e gravidade para conseguir o pouso perfeito.
-
-Jogue no Itch.io: https://metal2f.itch.io/rocket-lander
 
 ## Sobre o projeto
 

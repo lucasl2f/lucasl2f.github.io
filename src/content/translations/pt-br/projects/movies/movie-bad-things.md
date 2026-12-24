@@ -1,6 +1,6 @@
 ---
 title: "Bad Things"
-description: "Videoclipe"
+description: "Uma noite em um bar brasileiro, ao som de Houndmouth."
 imageAlt: "Miniatura do videoclipe Bad Things."
 ---
 
@@ -8,8 +8,6 @@ imageAlt: "Miniatura do videoclipe Bad Things."
 <img src="/images/projects/movie-bad-things.jpg" alt="Cena em preto e branco de Bad Things: uma mulher girando em um poste" />
 <br />
 </div>
-
-Disponível em: https://v1.genero.com///watch-video/37074
 
 Houndmouth - Casino (Bad Things).
 

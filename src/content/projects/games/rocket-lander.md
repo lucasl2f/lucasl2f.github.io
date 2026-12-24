@@ -1,17 +1,18 @@
 ---
 title: 'Rocket Lander'
 pubDate: 2025-09-15
-description: 'Game'
+description: "Pilot a rocket and try to achieve the perfect touchdown."
 languages: ["godot"]
 youtubeLink: 'https://youtu.be/JUF3M92Xawg'
+links:
+  - type: itch
+    url: "https://metal2f.itch.io/rocket-lander"
 image:
   url: "/images/projects/game-rocket-lander.jpg"
   alt: "Thumbnail of Rocket Lander game."
 ---
 
 **Rocket Lander** is a skill-based landing challenge where you pilot a rocket through stylized terrains, balancing thruster and gravity to achieve the perfect touchdown.
-
-Play it on Itch.io: https://metal2f.itch.io/rocket-lander
 
 ## About the project
 

@@ -5,11 +5,9 @@ import { getLanguage } from "../../utils/languages";
 interface Props {
     lang: string;
     size?: "xs" | "md";
-    linkEnabled?: boolean;
 }
 
-// Links are opt-in: there are no /blog/techs/ pages yet
-const { size = "md", lang, linkEnabled = false } = Astro.props as Props;
+const { size = "md", lang } = Astro.props as Props;
 
 const baseClasses = {
     container: [
@@ -44,36 +42,9 @@ const getIconContainerClasses = () => {
 };
 ---
 
-{
-    linkEnabled ? (
-        <a
-            class="cursor-pointer"
-            href={`/blog/techs/${lang}`}
-            aria-label={`View articles about ${selectedLanguage.name}`}
-        >
-            <span
-                class={getContainerClasses()}
-            >
-                <div
-                    class={getIconContainerClasses()}
-                    aria-hidden="true"
-                >
-                    <Icon class="!w-full" name={selectedLanguage.iconName} />
-                </div>
-                {selectedLanguage.name}
-            </span>
-        </a>
-    ) : (
-        <span
-            class={`${getContainerClasses()} cursor-default`}
-        >
-            <div
-                class={getIconContainerClasses()}
-                aria-hidden="true"
-            >
-                <Icon class="!w-full" name={selectedLanguage.iconName} />
-            </div>
-            {selectedLanguage.name}
-        </span>
-    )
-}
+<span class={`${getContainerClasses()} cursor-default`}>
+    <div class={getIconContainerClasses()} aria-hidden="true">
+        <Icon class="!w-full" name={selectedLanguage.iconName} />
+    </div>
+    {selectedLanguage.name}
+</span>

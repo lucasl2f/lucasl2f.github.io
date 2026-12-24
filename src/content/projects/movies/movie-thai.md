@@ -1,7 +1,8 @@
 ---
 title: 'Thai'
 pubDate: 2014-01-01
-description: 'Short movie'
+kind: short
+description: "At a party, an encounter changes how a 15-year-old sees the world."
 languages: []
 youtubeLink: 'https://www.youtube.com/watch?v=L_ZR-1CE9q0'
 image:

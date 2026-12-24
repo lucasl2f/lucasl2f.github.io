@@ -1,14 +1,10 @@
 ---
 title: "Bunchverse"
-description: "Jogo"
+description: "Vídeos, jogos e um universo 3D para explorar com amigos."
 imageAlt: "Miniatura do app Bunchverse."
 ---
 
 **Bunch App / Mini Party** é um app para assistir a vídeos, jogar e explorar um universo 3D com amigos.
-
-Jogue no iOS: https://apps.apple.com/us/app/bunch-is-miniparty/id1294869021
-
-Jogue no navegador: https://www.mini.party/
 
 ## Sobre o projeto
 

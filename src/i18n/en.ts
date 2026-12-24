@@ -118,6 +118,11 @@ export const en = {
         games: "Games",
         softwares: "Softwares",
         movies: "Movies",
+        kinds: {
+            short: "Short movie",
+            videoclip: "Videoclip",
+            teaser: "Teaser",
+        },
     },
     contact: {
         title: "Do you have a game idea?",
@@ -138,6 +143,16 @@ export const en = {
         copied: "Copied",
     },
     toc: "Table of Contents",
+    links: {
+        itch: "Play on Itch.io",
+        steam: "View on Steam",
+        appStore: "Get it on iOS",
+        browser: "Play in the browser",
+        windows: "Play on Windows",
+        dailymotion: "Watch on Dailymotion",
+        genero: "Watch on Genero",
+        website: "Visit the website",
+    },
     playVideo: "Play",
     notFound: {
         heading: { text: "Page not", highlight: "found" },

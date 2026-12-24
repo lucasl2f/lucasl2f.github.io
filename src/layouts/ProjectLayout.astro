@@ -4,6 +4,7 @@ import Layout from "./Layout.astro";
 import DatePub from "../components/blog/DatePub.astro";
 import Capsule from "../components/ui/Capsule.astro";
 import Heading from "../components/ui/Heading.astro";
+import Button from "../components/ui/Button.astro";
 import NavArticle from "../components/layout/NavArticle.astro";
 import Contact from "../components/portfolio/Contact.astro";
 import { YouTube } from "@astro-community/astro-embed-youtube";
@@ -22,12 +23,14 @@ const {
     description,
     languages,
     youtubeLink,
+    links,
     image,
     showCover = false,
     contentLocale,
 } = Astro.props;
 
 const t = useTranslations(Astro.currentLocale);
+const linkIcons = { dailymotion: "movies", genero: "movies", website: "code" };
 const contentLang =
     contentLocale === toLocale(Astro.currentLocale)
         ? undefined
@@ -50,6 +53,24 @@ const contentLang =
                 <DatePub date={pubDate} />
 
                 <Heading text={title} />
+
+                {
+                    links.length > 0 && (
+                        <div class="flex flex-wrap gap-4 py-2">
+                            {links.map(({ type, url }) => (
+                                <Button
+                                    link={url}
+                                    text={t.links[type]}
+                                    iconName={
+                                        linkIcons[
+                                            type as keyof typeof linkIcons
+                                        ] ?? "games"
+                                    }
+                                />
+                            ))}
+                        </div>
+                    )
+                }
             </header>
 
             {

@@ -6,12 +6,11 @@ import BlogPost from "./BlogPost.astro";
 
 // Prop to determine whether to exclude the latest post or a specific post
 export interface Props {
-  excludeLatest?: boolean;
   currentPostUrl?: string;
   all?: boolean;
 }
 
-const { excludeLatest = false, currentPostUrl = "", all = false } = Astro.props;
+const { currentPostUrl = "", all = false } = Astro.props;
 
 const locale = Astro.currentLocale;
 const t = useTranslations(locale);
@@ -25,9 +24,6 @@ if (currentPostUrl) {
   postsToShow = postsToShow.filter(
     (post) => postUrl(post, locale) !== normalizePath(currentPostUrl),
   );
-} else if (excludeLatest) {
-  // If no specific URL but want to exclude the latest
-  postsToShow = postsToShow.slice(1);
 }
 
 // Limit to 4 posts if all is false

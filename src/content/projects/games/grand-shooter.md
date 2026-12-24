@@ -1,9 +1,12 @@
 ---
 title: 'Grand Shooter'
 pubDate: 2017-01-01
-description: 'Game'
+description: "An on-rails shooter with over 1.1 million downloads."
 languages: ["unity"]
 youtubeLink: 'https://www.youtube.com/watch?v=UI06yRco4S4'
+links:
+  - type: steam
+    url: "https://store.steampowered.com/app/2935780/Grand_Shooter/"
 image:
   url: "/images/projects/game-grand-shooter.jpg"
   alt: "Thumbnail of Grand Shooter game."
@@ -11,8 +14,6 @@ image:
 
 **Grand Shooter** is the reinvention of the Light Gun On-Rails Shooter genre, from old school arcades to modern devices.
 You take control of Joan, an ex-military who is dragged to a much more personal war when Elliot, Joan’s girlfriend, is kidnapped by a mysterious enemy force. She must chase the culprits through a paradisiac island and save her girlfriend.
-
-Available on Steam: https://store.steampowered.com/app/2935780/Grand_Shooter/
 
 ## About the project
 

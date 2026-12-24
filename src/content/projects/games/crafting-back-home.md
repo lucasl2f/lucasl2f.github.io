@@ -1,17 +1,18 @@
 ---
 title: 'Crafting Back Home'
 pubDate: 2025-11-15
-description: 'Game'
+description: "A small time-travel game about exploring and crafting."
 languages: ["godot"]
 youtubeLink: 'https://www.youtube.com/watch?v=1OChBZ7sBtU'
+links:
+  - type: itch
+    url: "https://metal2f.itch.io/crafting-back-home"
 image:
   url: "/images/projects/game-crafting-back-home.jpg"
   alt: "Thumbnail of Crafting Back Home game."
 ---
 
 **Crafting Back Home** is a small time-travel crafting game where you explore, collect materials, and combine them until you build the final piece.
-
-Play it on Itch.io: https://metal2f.itch.io/crafting-back-home
 
 ## About the project
 
