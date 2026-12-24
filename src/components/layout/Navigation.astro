@@ -1,20 +1,21 @@
 ---
 import Social from "../ui/Social.astro";
 import { normalizePath } from "../../utils/path";
+import { localizePath, useTranslations } from "../../i18n";
+
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
 
 const { items = [] }: { items: (keyof typeof menu)[] } = Astro.props as {
     items: (keyof typeof menu)[];
 };
 
 const menu = {
-    about: { name: "About Me", path: "/about-me" },
-    blog: {
-        name: "Blog",
-        path: "/blog/",
-    },
-    home: { name: "Home", path: "/#home" },
-    experience: { name: "Experience", path: "/#experience" },
-    projects: { name: "Projects", path: "/projects" },
+    about: { name: t.nav.about, path: "/about-me" },
+    blog: { name: t.nav.blog, path: "/blog/" },
+    home: { name: t.nav.home, path: "/#home" },
+    experience: { name: t.nav.experience, path: "/#experience" },
+    projects: { name: t.nav.projects, path: "/projects" },
 };
 
 // Common base classes
@@ -29,7 +30,10 @@ const baseClasses = {
     import { normalizePath } from "../../utils/path";
 
     document.addEventListener("DOMContentLoaded", () => {
-        const isHome = window.location.pathname === "/";
+        const menu = document.querySelector<HTMLElement>("#mobile-menu");
+        const isHome =
+            normalizePath(window.location.pathname) ===
+            normalizePath(menu?.dataset.home ?? "/");
 
         // Classes for link states
         const linkClasses = {
@@ -90,7 +94,7 @@ const baseClasses = {
                                 const path = link.getAttribute("data-path");
                                 toggleLinkClasses(
                                     link,
-                                    path === `/#${sectionId}`,
+                                    path?.endsWith(`#${sectionId}`) ?? false,
                                 );
                             });
                         }
@@ -107,19 +111,25 @@ const baseClasses = {
     });
 </script>
 
-<nav id="mobile-menu" class={baseClasses.nav} aria-label="Main Navigation">
+<nav
+    id="mobile-menu"
+    class={baseClasses.nav}
+    aria-label={t.nav.label}
+    data-home={localizePath("/", locale)}
+>
     {
         items.map((key: string) => {
             const item = menu[key as keyof typeof menu];
             if (!item) return null;
+            const path = localizePath(item.path, locale);
 
             return (
                 <a
-                    href={item.path}
+                    href={path}
                     class={baseClasses.link}
-                    data-path={item.path}
+                    data-path={path}
                     aria-current={
-                        normalizePath(item.path) ===
+                        normalizePath(path) ===
                         normalizePath(Astro.url.pathname)
                             ? "page"
                             : undefined
@@ -134,7 +144,7 @@ const baseClasses = {
     <div
         class={baseClasses.socialContainer}
         role="group"
-        aria-label="Social Media Links"
+        aria-label={t.nav.socialLinks}
     >
         <Social link="https://github.com/lucasl2f" iconName="github" label="GitHub" />
         <Social

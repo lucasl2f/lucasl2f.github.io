@@ -7,8 +7,11 @@ import Heading from "../components/ui/Heading.astro";
 import NavArticle from "../components/layout/NavArticle.astro";
 import Contact from "../components/portfolio/Contact.astro";
 import { YouTube } from "@astro-community/astro-embed-youtube";
+import { languageTags, toLocale, useTranslations, type Locale } from "../i18n";
 
 type Props = CollectionEntry<"projects">["data"] & {
+    /** Differs from the page locale when there is no translation. */
+    contentLocale: Locale;
     /** Shows `image` above the text. Otherwise it is only the card thumbnail. */
     showCover?: boolean;
 };
@@ -21,7 +24,14 @@ const {
     youtubeLink,
     image,
     showCover = false,
+    contentLocale,
 } = Astro.props;
+
+const t = useTranslations(Astro.currentLocale);
+const contentLang =
+    contentLocale === toLocale(Astro.currentLocale)
+        ? undefined
+        : languageTags[contentLocale];
 ---
 
 <Layout pageTitle={title} description={description} ogimage={image}>
@@ -54,9 +64,13 @@ const {
                 )
             }
 
-            {youtubeLink && <YouTube id={youtubeLink} />}
+            {
+                youtubeLink && (
+                    <YouTube id={youtubeLink} playlabel={t.playVideo} />
+                )
+            }
 
-            <div class="markdown" id="content">
+            <div class="markdown" id="content" lang={contentLang}>
                 <slot />
             </div>
         </article>

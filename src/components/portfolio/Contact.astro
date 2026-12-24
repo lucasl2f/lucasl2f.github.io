@@ -2,10 +2,9 @@
 import Heading from "../ui/Heading.astro";
 import Button from "../ui/Button.astro";
 
-const title = "Do you have a game idea?";
-const subtitle = "Let's work together.";
-const buttonText = "Contact Me";
-const buttonIcon = "paperplane";
+import { useTranslations } from "../../i18n";
+
+const { contact } = useTranslations(Astro.currentLocale);
 ---
 
 <section>
@@ -17,7 +16,11 @@ const buttonIcon = "paperplane";
                 class="flex items-center justify-between max-sm:flex-col max-sm:gap-8 max-sm:text-center"
             >
                 <div class="max-w-lg">
-                    <Heading text={title} textGradient={subtitle} level={2} />
+                    <Heading
+                        text={contact.title}
+                        textGradient={contact.subtitle}
+                        level={2}
+                    />
                 </div>
                 <div
                     class="transition-all duration-500 group-hover:scale-105 hover:scale-125"
@@ -25,8 +28,8 @@ const buttonIcon = "paperplane";
                     <Button
                         variant="big"
                         link="#email"
-                        text={buttonText}
-                        iconName={buttonIcon}
+                        text={contact.button}
+                        iconName="paperplane"
                     />
                 </div>
             </div>

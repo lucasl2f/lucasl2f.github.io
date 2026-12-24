@@ -19,7 +19,8 @@ npm run check    # Astro type check
 
 ## Structure
 
-- `src/content/` — projects (`projects/{games,movies,softwares}`) and blog posts (`blog`), in Markdown or MDX
+- `src/content/` — projects (`projects/{games,movies,softwares}`), blog posts (`blog`), standalone pages (`pages`) and their `translations`, in Markdown or MDX
+- `src/i18n/` — interface text per language and the locale helpers
 - `src/content.config.ts` — the frontmatter fields each of those accepts
 - `src/pages/` — pages and routes
 - `src/layouts/` — page, project and post layouts
@@ -46,6 +47,23 @@ image:
 Blog posts go in `src/content/blog/` and are published under `/blog/posts/`. They also take `author` and `tags`, and have no `youtubeLink`.
 
 A missing, misspelled or unknown field stops the build with a message naming the file.
+
+## Languages
+
+English is served from `/` and Brazilian Portuguese from `/pt-br/`.
+
+- **Interface text** is in `src/i18n/en.ts` and `src/i18n/pt-br.ts`. `npm run check` fails if a key is missing from one.
+- **Content** is translated in `src/content/translations/pt-br/`, using the same path as the English file: `projects/games/my-game.md` is translated by `translations/pt-br/projects/games/my-game.md`. A translation has only the text:
+
+```yaml
+---
+title: "My Game"
+description: "Jogo"
+imageAlt: "Miniatura do jogo My Game."
+---
+```
+
+Without a translation, the Portuguese page shows the English text. A translation that matches no English file stops the build.
 
 ## Deployment
 

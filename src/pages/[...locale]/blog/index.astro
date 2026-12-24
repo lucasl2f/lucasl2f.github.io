@@ -1,0 +1,26 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ListPosts from "../../../components/blog/ListPosts.astro";
+import { localePaths, useTranslations } from "../../../i18n";
+
+export const getStaticPaths = () => localePaths();
+
+const t = useTranslations(Astro.currentLocale);
+const ogimage = {
+    url: "/images/imagedefault.webp",
+    alt: t.meta.imageAlt,
+};
+---
+
+<Layout
+    pageTitle={t.blog.title}
+    description={t.blog.description}
+    ogimage={ogimage}
+>
+
+    <h1 class="sr-only">{t.nav.blog}</h1>
+    <div class="px-8 max-sm:px-4">
+        <ListPosts all />
+    </div>
+
+</Layout>

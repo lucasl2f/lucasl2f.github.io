@@ -3,16 +3,10 @@ interface Props {
     variant?: "default" | "vertical";
 }
 
-const hobbies = [
-    "Parkour",
-    "Drums",
-    "Coffee",
-    "Music",
-    "Movies",
-    "Board Games",
-];
-
+import { useTranslations } from "../../i18n";
 import Hobbie from "./Hobbie.astro";
+
+const { hobbies } = useTranslations(Astro.currentLocale).hero;
 
 const baseClasses = "max-w-7xl gap-3 py-4 max-md:py-3";
 

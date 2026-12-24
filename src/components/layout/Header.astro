@@ -2,23 +2,32 @@
 import Navigation from "./Navigation.astro";
 import ThemeIcon from "../ui/ThemeIcon.astro";
 import Social from "../ui/Social.astro";
+import LanguageSwitch from "../ui/LanguageSwitch.astro";
+import { useTranslations } from "../../i18n";
 import { Icon } from "astro-icon/components";
 
 const github = "https://github.com/lucasl2f";
 const linkedin = "https://www.linkedin.com/in/lffonseca/";
 
-const navItems = ["home", "experience", "projects", "about", "blog"];
+const navItems = ["home", "experience", "projects", "about", "blog"] as const;
+
+interface Props {
+    switchPath: string;
+}
+
+const { switchPath } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <header
     role="banner"
-    aria-label="Main navigation"
+    aria-label={t.header.label}
     class="sticky top-0 z-50 w-full p-4 font-medium text-blacktext dark:text-zinc-300 dark:bg-[#0E0E11]/80 dark:border-b-1 dark:border-zinc-800 bg-white/90 backdrop-blur-xs dark:backdrop-blur-xs max-md:z-50 max-md:px-0 transition-all"
 >
     <div
         class="relative mx-auto flex max-w-7xl flex-row items-center justify-between max-xl:px-6"
     >
-        <Navigation items={navItems} />
+        <Navigation items={[...navItems]} />
 
         <div class="flex items-center justify-between gap-5 text-xl">
             <div
@@ -29,10 +38,13 @@ const navItems = ["home", "experience", "projects", "about", "blog"];
             </div>
         </div>
         <div class="flex items-center gap-5 text-xl md:pl-5">
+            <LanguageSwitch path={switchPath} />
             <ThemeIcon />
             <button
                 class="hamburger"
-                aria-label="Open menu"
+                aria-label={t.header.openMenu}
+                data-label-open={t.header.openMenu}
+                data-label-close={t.header.closeMenu}
                 aria-expanded="false"
                 aria-controls="mobile-menu"
             >

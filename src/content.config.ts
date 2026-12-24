@@ -11,9 +11,12 @@ const image = z.strictObject({
 /** Keys of `utils/languages.ts`; anything else would silently render as HTML 5. */
 const language = z.enum(Object.keys(languages));
 
+const markdown = (folder: string) =>
+    glob({ pattern: "**/*.{md,mdx}", base: `./src/content/${folder}` });
+
+// Schemas are strict, so a misspelled field fails the build instead of being ignored
 const projects = defineCollection({
-    loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
-    // Strict, so a misspelled field fails the build instead of being ignored
+    loader: markdown("projects"),
     schema: z.strictObject({
         title: z.string(),
         pubDate: z.coerce.date(),
@@ -25,7 +28,7 @@ const projects = defineCollection({
 });
 
 const blog = defineCollection({
-    loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }),
+    loader: markdown("blog"),
     schema: z.strictObject({
         title: z.string(),
         author: z.string(),
@@ -37,4 +40,27 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { projects, blog };
+/** Standalone pages written in Markdown. */
+const pages = defineCollection({
+    loader: markdown("pages"),
+    schema: z.strictObject({
+        title: z.string(),
+        description: z.string(),
+        image,
+    }),
+});
+
+/**
+ * `translations/<locale>/<collection>/<same path as the English file>`.
+ * Only the text is here; dates, links and images come from the English entry.
+ */
+const translations = defineCollection({
+    loader: markdown("translations"),
+    schema: z.strictObject({
+        title: z.string(),
+        description: z.string(),
+        imageAlt: z.string(),
+    }),
+});
+
+export const collections = { projects, blog, pages, translations };

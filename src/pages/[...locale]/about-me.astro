@@ -1,0 +1,15 @@
+---
+import { render } from "astro:content";
+import MarkdownAbout from "../../layouts/MarkdownAbout.astro";
+import { localePaths } from "../../i18n";
+import { getPage } from "../../utils/content";
+
+export const getStaticPaths = () => localePaths();
+
+const page = await getPage("about-me", Astro.currentLocale);
+const { Content } = await render(page.body);
+---
+
+<MarkdownAbout {...page.data} contentLocale={page.locale}>
+    <Content />
+</MarkdownAbout>

@@ -1,0 +1,29 @@
+---
+import { render } from "astro:content";
+import ProjectLayout from "../../../layouts/ProjectLayout.astro";
+import { localeParam, locales } from "../../../i18n";
+import { getProjects } from "../../../utils/content";
+
+export async function getStaticPaths() {
+    const paths = await Promise.all(
+        locales.map(async (locale) =>
+            (await getProjects(locale)).map((project) => ({
+                params: { locale: localeParam(locale), slug: project.id },
+                props: { project },
+            })),
+        ),
+    );
+    return paths.flat();
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project.body);
+---
+
+<ProjectLayout
+    {...project.data}
+    contentLocale={project.locale}
+    showCover={project.id.startsWith("softwares/")}
+>
+    <Content />
+</ProjectLayout>

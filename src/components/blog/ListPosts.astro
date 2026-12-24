@@ -1,6 +1,7 @@
 ---
 import { getPosts, postUrl } from "../../utils/content";
 import { normalizePath } from "../../utils/path";
+import { localizePath, useTranslations } from "../../i18n";
 import BlogPost from "./BlogPost.astro";
 
 // Prop to determine whether to exclude the latest post or a specific post
@@ -12,7 +13,9 @@ export interface Props {
 
 const { excludeLatest = false, currentPostUrl = "", all = false } = Astro.props;
 
-const allPosts = await getPosts();
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
+const allPosts = await getPosts(locale);
 
 // Filter posts according to props
 let postsToShow = allPosts;
@@ -20,7 +23,7 @@ let postsToShow = allPosts;
 if (currentPostUrl) {
   // Exclude current post if its URL is provided
   postsToShow = postsToShow.filter(
-    (post) => postUrl(post) !== normalizePath(currentPostUrl),
+    (post) => postUrl(post, locale) !== normalizePath(currentPostUrl),
   );
 } else if (excludeLatest) {
   // If no specific URL but want to exclude the latest
@@ -40,7 +43,7 @@ if (!all) {
     {
       postsToShow.map((post) => (
         <BlogPost
-          url={postUrl(post)}
+          url={postUrl(post, locale)}
           title={post.data.title}
           date={post.data.pubDate}
           tags={post.data.tags}
@@ -54,10 +57,10 @@ if (!all) {
     !all && (
       <div id="morePosts" class="w-full flex justify-center text-center my-12">
         <a
-          href="/blog/"
+          href={localizePath("/blog/", locale)}
           class="font-bold cursor-pointer text-mint-700 dark:text-mint-100 hover:text-mint-900 dark:hover:text-mint-300 transition-all"
         >
-          View all posts...
+          {t.blog.viewAll}
         </a>
       </div>
     )
