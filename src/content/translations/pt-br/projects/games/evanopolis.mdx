@@ -1,0 +1,46 @@
+---
+title: "Evanopolis"
+description: "Jogo"
+imageAlt: "Miniatura do jogo Evanopolis."
+---
+
+import { YouTube } from "@astro-community/astro-embed-youtube";
+
+<div>
+<img src="/images/projects/game-evanopolis-ui-slice-2.jpg" alt="Tabuleiro de Evanopolis com a carta da propriedade Asunción aberta e os botões Buy e Pass" />
+<br />
+</div>
+
+**Evanopolis** é um jogo de tabuleiro multiplayer sobre posse de propriedades e mineração de Bitcoin, desenvolvido em Godot.
+
+## Sobre o projeto
+Entrei no projeto em um estágio inicial para trabalhar na comunicação multiplayer e no design de UX.
+
+### Tabletop
+Nos primeiros meses, trabalhei no Tabletop, uma base de código aberto para a arquitetura multiplayer de Evanopolis.
+
+O objetivo principal era estabelecer uma comunicação confiável entre vários clientes, com a primeira pessoa a se conectar atuando como host. Implementamos isso com o sistema de RPC nativo do Godot, junto de uma interface mínima para testes e iteração.
+
+Esse protótipo incluía um chat funcional que tratava eventos de conexão e desconexão entre os clientes.
+
+<YouTube id="https://youtu.be/UX67LVz3n2g" playlabel="Assistir" />
+
+Repositório: https://github.com/Falafel-Open-Games/tabletop
+
+### Evanopolis UI Slice
+O UI Slice é a primeira implementação completa do jogo sobre a base de rede construída no Tabletop. Inclui um tabuleiro 3D, os principais sistemas de gameplay e uma experiência completa e jogável entre clientes locais.
+
+Nessa etapa, foquei no design de UX e nos fluxos de interação. Projetei e documentei no Figma todas as principais ações de quem joga, incluindo rolagem de dados, compra de propriedades, pagamento de aluguel e o sistema de hipotecas. Esses fluxos ajudaram a definir a estrutura da experiência final.
+
+Também contribuí para refinar o comportamento da câmera e a interação geral no ambiente 3D.
+
+Testando o novo movimento de câmera:
+
+<YouTube id="https://youtube.com/shorts/SRJTb8Zkcd4" playlabel="Assistir" />
+
+Repositório: https://github.com/Falafel-Open-Games/evanopolis-ui-slice
+
+## 🧩 Função
+
+- Desenvolvimento em Godot
+- Design de UX
