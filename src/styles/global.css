@@ -108,7 +108,7 @@ a.inline-block.leading-5.pl-12{
 }
 
 .markdown a {
-	@apply text-xl max-md:text-lg font-semibold dark:!text-riptide-300 !text-mint-500 underline hover:!text-riptide-400 transition-all;
+	@apply text-xl max-md:text-lg font-semibold dark:!text-riptide-300 !text-mint-700 underline hover:!text-mint-900 dark:hover:!text-riptide-400 transition-all;
 	overflow-wrap: anywhere;
 }
 
