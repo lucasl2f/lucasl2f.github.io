@@ -9,6 +9,7 @@ if (hamburger && navLinks) {
     // Toggle the 'active' class for the hamburger icon
     hamburger.classList.toggle("active", isOpen);
     hamburger.setAttribute("aria-expanded", String(isOpen));
+    hamburger.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
   };
 
   hamburger.addEventListener("click", () => {

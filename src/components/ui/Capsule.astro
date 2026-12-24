@@ -50,17 +50,13 @@ const getIconContainerClasses = () => {
             class="cursor-pointer"
             href={`/blog/techs/${lang}`}
             aria-label={`View articles about ${selectedLanguage.name}`}
-            role="link"
         >
             <span
                 class={getContainerClasses()}
-                role="presentation"
-                aria-hidden="true"
             >
                 <div
                     class={getIconContainerClasses()}
-                    role="img"
-                    aria-label={`${selectedLanguage.name} icon`}
+                    aria-hidden="true"
                 >
                     <Icon class="!w-full" name={selectedLanguage.iconName} />
                 </div>
@@ -70,13 +66,10 @@ const getIconContainerClasses = () => {
     ) : (
         <span
             class={`${getContainerClasses()} cursor-default`}
-            role="presentation"
-            aria-hidden="true"
         >
             <div
                 class={getIconContainerClasses()}
-                role="img"
-                aria-label={`${selectedLanguage.name} icon`}
+                aria-hidden="true"
             >
                 <Icon class="!w-full" name={selectedLanguage.iconName} />
             </div>

@@ -10,7 +10,6 @@ interface Props {
     disabled?: boolean;
     isLoading?: boolean;
     isExternal?: boolean;
-    isActive?: boolean;
     class?: string;
 }
 
@@ -23,7 +22,6 @@ const {
     disabled = false,
     isLoading = false,
     isExternal = false,
-    isActive = false,
     class: className = ""
 } = Astro.props as Props;
 import { Icon } from "astro-icon/components";
@@ -128,9 +126,6 @@ const iconClasses = {
 // Combine base classes with variant-specific classes
 const buttonClasses = `${baseClasses} ${variantClasses[variant]}`;
 
-// Generate aria-label if not provided
-const buttonAriaLabel = ariaLabel || (iconName ? `${text} ${iconName}` : text);
-
 // Determine if it's an external link
 const isExternalLink = isExternal || link.startsWith('http');
 
@@ -142,7 +137,6 @@ const externalAttributes = isExternalLink ? {
 
 // Loading state
 const loadingText = isLoading ? 'Loading...' : text;
-const loadingAriaLabel = isLoading ? `${buttonAriaLabel} - Loading` : buttonAriaLabel;
 ---
 
 <div
@@ -152,11 +146,9 @@ const loadingAriaLabel = isLoading ? `${buttonAriaLabel} - Loading` : buttonAria
     <a 
         class:list={[buttonClasses, className]} 
         href={disabled ? '#' : link}
-        aria-label={loadingAriaLabel}
-        role="button"
+        aria-label={ariaLabel}
         aria-disabled={disabled}
         aria-busy={isLoading}
-        aria-pressed={isActive}
         {...externalAttributes}
     >
         {iconName && <Icon name={iconName} class={iconClasses[variant]} aria-hidden="true" />}

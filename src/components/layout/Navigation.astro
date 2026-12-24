@@ -107,7 +107,7 @@ const baseClasses = {
     });
 </script>
 
-<nav class={baseClasses.nav} aria-label="Main Navigation">
+<nav id="mobile-menu" class={baseClasses.nav} aria-label="Main Navigation">
     {
         items.map((key: string) => {
             const item = menu[key as keyof typeof menu];
@@ -136,10 +136,11 @@ const baseClasses = {
         role="group"
         aria-label="Social Media Links"
     >
-        <Social link="https://github.com/lucasl2f" iconName="github" />
+        <Social link="https://github.com/lucasl2f" iconName="github" label="GitHub" />
         <Social
             link="https://www.linkedin.com/in/lffonseca/"
             iconName="devicon:linkedin"
+            label="LinkedIn"
         />
     </div>
 </nav>
